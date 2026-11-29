@@ -20,7 +20,8 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-15
+    # Expo SDK 58 needs Xcode 27's Swift compiler; macos-15 stops at Xcode 26.
+    runs-on: macos-26
     timeout-minutes: 60
 
     env:
