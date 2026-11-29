@@ -20,7 +20,9 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-15
+    # Expo SDK 58 needs Xcode 27's Swift compiler. GitHub ships Xcode 27 as its
+    # own image; macos-15 and macos-26 stop at Xcode 26.
+    runs-on: xcode-27
     timeout-minutes: 60
 
     env:

@@ -18,11 +18,10 @@ import { useEffect, useState } from 'react';
 import {
   Image,
   Linking,
-  type NativeSyntheticEvent,
   type StyleProp,
   StyleSheet,
   Text,
-  type TextLayoutEventData,
+  type TextLayoutEvent,
   type TextStyle,
 } from 'react-native';
 
@@ -93,7 +92,7 @@ export interface RichTextProps {
   linkStyle?: StyleProp<TextStyle>;
   numberOfLines?: number;
   /** The rendered lines, for a caller deciding whether to fold. */
-  onTextLayout?: (event: NativeSyntheticEvent<TextLayoutEventData>) => void;
+  onTextLayout?: (event: TextLayoutEvent) => void;
   /** NIP-30: the event's own emoji, drawn inline where their shortcodes are. */
   emoji?: EmojiMap;
   /**

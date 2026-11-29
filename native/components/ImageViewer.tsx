@@ -51,7 +51,9 @@ const AXIS_LOCK = 8;
 
 type Gesture = 'undecided' | 'pinch' | 'pan' | 'swipe' | 'dismiss';
 
-function distance(touches: Array<{ pageX: number; pageY: number }>): number {
+function distance(
+  touches: ReadonlyArray<{ pageX: number; pageY: number }>,
+): number {
   const [a, b] = touches;
   if (!a || !b) {
     return 0;
