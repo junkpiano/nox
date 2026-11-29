@@ -5,7 +5,8 @@ import { contentWarningTags } from './content-warning.js';
 import { storeEvent } from './db/index.js';
 import type { ImageUploadResult } from './image-upload.js';
 import { uploadImage } from './image-upload.js';
-import { quoteContent, quoteTags } from './quote.js';
+import { postContent } from './post-content.js';
+import { quoteTags } from './quote.js';
 import { signWithSession } from './signer.js';
 
 interface ComposeOverlayOptions {
@@ -413,11 +414,7 @@ export function setupComposeOverlay(options: ComposeOverlayOptions): void {
         ...(quoted ? quoteTags(quoted) : []),
       ];
 
-      // Words, then the picture, then the quoted post: each on its own line.
-      const parts: string[] = [text, imageUrl ?? ''];
-      const content: string = quoted
-        ? quoteContent(parts, quoted)
-        : parts.filter((part: string): boolean => part.length > 0).join('\n\n');
+      const content: string = postContent(text, imageUrl, quoted);
 
       const unsignedEvent: Omit<NostrEvent, 'id' | 'sig'> = withClientTag({
         kind: 1,

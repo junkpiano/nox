@@ -6,7 +6,12 @@
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { generateSecretKey, getPublicKey, verifyEvent } from 'nostr-tools';
+import {
+  finalizeEvent,
+  generateSecretKey,
+  getPublicKey,
+  verifyEvent,
+} from 'nostr-tools';
 import { uploadImage } from '../src/common/image-upload.js';
 import { setSessionPrivateKeyFromRaw } from '../src/common/session.js';
 import type { NostrEvent, PubkeyHex } from '../types/nostr';
@@ -98,5 +103,25 @@ test('a refused upload reports the status and what the server said', async () =>
   await assert.rejects(
     uploadImage(file, pubkey, noKey),
     /Upload failed: 413 too large/,
+  );
+});
+
+test('COMPOSE-5: the signer passed in signs the authorisation', async () => {
+  serve({ nip94_event: { tags: [['url', 'https://cdn.example/cat.png']] } });
+  const drafts: Array<Omit<NostrEvent, 'id' | 'sig'>> = [];
+  const result = await uploadImage(
+    file,
+    pubkey,
+    noKey,
+    async (draft): Promise<NostrEvent> => {
+      drafts.push(draft);
+      return finalizeEvent(draft, key) as NostrEvent;
+    },
+  );
+  assert.deepEqual(result, { url: 'https://cdn.example/cat.png' });
+  assert.equal(drafts.length, 1);
+  assert.equal(drafts[0]?.kind, 27235);
+  assert.ok(
+    drafts[0]?.tags.some((t: string[]) => t[0] === 'method' && t[1] === 'POST'),
   );
 });
