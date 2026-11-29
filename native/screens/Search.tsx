@@ -213,7 +213,7 @@ export default function Search() {
           ListHeaderComponent={
             readViewer() ? (
               <Text style={styles.section}>Hashtags you follow</Text>
-            ) : null
+            ) : undefined
           }
           ListEmptyComponent={
             readViewer() ? (
@@ -221,7 +221,7 @@ export default function Search() {
                 Hashtags you follow appear here. Tap one in any post to follow
                 it.
               </Text>
-            ) : null
+            ) : undefined
           }
           ItemSeparatorComponent={() => <View style={styles.sep} />}
           renderItem={({ item }: { item: string }) => (
