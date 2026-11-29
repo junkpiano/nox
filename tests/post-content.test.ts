@@ -41,3 +41,7 @@ test('COMPOSE-5: with a quote', () => {
     quoteContent(['hi', 'https://x/a.png'], quoted),
   );
 });
+
+test('COMPOSE-5: a quote with no words or image', () => {
+  assert.equal(postContent('', null, quoted), quoteContent([''], quoted));
+});

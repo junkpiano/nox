@@ -73,33 +73,49 @@ export default function Compose() {
     null,
   );
   const [status, setStatus] = useState('');
+  // Kept until the image changes, so posting again after every relay refused
+  // does not upload the same picture twice.
+  const [uploadedUrl, setUploadedUrl] = useState<string | null>(null);
+
+  const attach = useCallback(
+    (next: (UploadFile & { uri: string }) | null): void => {
+      setImage(next);
+      setUploadedUrl(null);
+    },
+    [],
+  );
 
   const pickImage = useCallback(async (): Promise<void> => {
-    const picked = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ['images'],
-      quality: 0.9,
-    });
-    if (picked.canceled) return;
-    const asset = picked.assets[0];
-    if (!asset) return;
-    setImage({
-      uri: asset.uri,
-      name: asset.fileName ?? 'image.jpg',
-      type: asset.mimeType ?? 'image/jpeg',
-    });
-  }, []);
+    try {
+      const picked = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ['images'],
+        quality: 0.9,
+      });
+      if (picked.canceled) return;
+      const asset = picked.assets[0];
+      if (!asset) return;
+      const type: string = asset.mimeType ?? 'image/jpeg';
+      attach({
+        uri: asset.uri,
+        name: asset.fileName ?? `image.${type.split('/')[1] ?? 'jpg'}`,
+        type,
+      });
+    } catch (e: unknown) {
+      setNote(e instanceof Error ? e.message : String(e));
+    }
+  }, [attach]);
 
   const send = useCallback(async (): Promise<void> => {
     // A quote with no words of its own still says "this", and an image is a
     // post all by itself.
     if (!text.trim() && !quote && !image) return;
 
-    let imageUrl: string | null = null;
+    let imageUrl: string | null = uploadedUrl;
 
     setBusy(true);
     setNote('');
     try {
-      if (image) {
+      if (image && !imageUrl) {
         const viewer = getSession().pubkey;
         if (!viewer) throw new NotSignedInError();
         setStatus('Uploading image…');
@@ -110,6 +126,7 @@ export default function Compose() {
           signEventWithSession,
         );
         imageUrl = uploaded.url;
+        setUploadedUrl(imageUrl);
       }
       setStatus('Posting…');
       const content: string = postContent(text.trim(), imageUrl, quote);
@@ -133,7 +150,7 @@ export default function Compose() {
       setText('');
       setWarned(false);
       setReason('');
-      setImage(null);
+      attach(null);
       // The timeline behind this screen shows the viewer's own posts, and
       // was loaded before this one existed.
       emitAppEvent('note-published');
@@ -148,7 +165,7 @@ export default function Compose() {
       setBusy(false);
       setStatus('');
     }
-  }, [text, quote, warned, reason, navigation, image]);
+  }, [text, quote, warned, reason, navigation, image, uploadedUrl, attach]);
 
   return (
     <View
@@ -191,7 +208,7 @@ export default function Compose() {
           <Pressable
             accessibilityRole="button"
             hitSlop={8}
-            onPress={(): void => setImage(null)}
+            onPress={(): void => attach(null)}
             accessibilityLabel="Remove image"
             disabled={busy}
           >
