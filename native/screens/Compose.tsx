@@ -20,10 +20,12 @@ import {
   useNavigation,
   useRoute,
 } from '@react-navigation/native';
+import * as ImagePicker from 'expo-image-picker';
 import { useCallback, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  Image,
   Pressable,
   StyleSheet,
   Switch,
@@ -34,10 +36,17 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { emitAppEvent } from '../../src/common/app-events';
 import { contentWarningTags } from '../../src/common/content-warning';
-import { quoteContent, quoteTags } from '../../src/common/quote';
+import { type UploadFile, uploadImage } from '../../src/common/image-upload';
+import { postContent } from '../../src/common/post-content';
+import { quoteTags } from '../../src/common/quote';
+import { getSession } from '../../src/common/session';
 import type { NostrEvent } from '../../types/nostr';
 import type { RootStackParamList } from '../App';
-import { NotSignedInError, publishNote } from '../lib/publish';
+import {
+  NotSignedInError,
+  publishNote,
+  signEventWithSession,
+} from '../lib/publish';
 import { useKeyboardHeight } from '../lib/use-keyboard-height';
 
 export default function Compose() {
@@ -60,15 +69,67 @@ export default function Compose() {
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
+  const [image, setImage] = useState<(UploadFile & { uri: string }) | null>(
+    null,
+  );
+  const [status, setStatus] = useState('');
+  // Kept until the image changes, so posting again after every relay refused
+  // does not upload the same picture twice.
+  const [uploadedUrl, setUploadedUrl] = useState<string | null>(null);
+
+  const attach = useCallback(
+    (next: (UploadFile & { uri: string }) | null): void => {
+      setImage(next);
+      setUploadedUrl(null);
+    },
+    [],
+  );
+
+  const pickImage = useCallback(async (): Promise<void> => {
+    try {
+      const picked = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ['images'],
+        quality: 0.9,
+      });
+      if (picked.canceled) return;
+      const asset = picked.assets[0];
+      if (!asset) return;
+      const type: string = asset.mimeType ?? 'image/jpeg';
+      attach({
+        uri: asset.uri,
+        name: asset.fileName ?? `image.${type.split('/')[1] ?? 'jpg'}`,
+        type,
+      });
+    } catch (e: unknown) {
+      setNote(e instanceof Error ? e.message : String(e));
+    }
+  }, [attach]);
 
   const send = useCallback(async (): Promise<void> => {
-    // A quote with no words of its own still says "this".
-    if (!text.trim() && !quote) return;
-    const content: string = quote ? quoteContent([text], quote) : text.trim();
+    // A quote with no words of its own still says "this", and an image is a
+    // post all by itself.
+    if (!text.trim() && !quote && !image) return;
+
+    let imageUrl: string | null = uploadedUrl;
 
     setBusy(true);
     setNote('');
     try {
+      if (image && !imageUrl) {
+        const viewer = getSession().pubkey;
+        if (!viewer) throw new NotSignedInError();
+        setStatus('Uploading image…');
+        const uploaded = await uploadImage(
+          image,
+          viewer,
+          () => null,
+          signEventWithSession,
+        );
+        imageUrl = uploaded.url;
+        setUploadedUrl(imageUrl);
+      }
+      setStatus('Posting…');
+      const content: string = postContent(text.trim(), imageUrl, quote);
       const result = await publishNote(content, {
         // The same tags the web composer writes, from the same function.
         tags: [
@@ -89,6 +150,7 @@ export default function Compose() {
       setText('');
       setWarned(false);
       setReason('');
+      attach(null);
       // The timeline behind this screen shows the viewer's own posts, and
       // was loaded before this one existed.
       emitAppEvent('note-published');
@@ -101,8 +163,9 @@ export default function Compose() {
       }
     } finally {
       setBusy(false);
+      setStatus('');
     }
-  }, [text, quote, warned, reason, navigation]);
+  }, [text, quote, warned, reason, navigation, image, uploadedUrl, attach]);
 
   return (
     <View
@@ -135,6 +198,33 @@ export default function Compose() {
           </Pressable>
         </View>
       ) : null}
+      {image ? (
+        <View style={styles.imageRow}>
+          <Image
+            source={{ uri: image.uri }}
+            style={styles.imageThumb}
+            accessibilityLabel="Attached image"
+          />
+          <Pressable
+            accessibilityRole="button"
+            hitSlop={8}
+            onPress={(): void => attach(null)}
+            accessibilityLabel="Remove image"
+            disabled={busy}
+          >
+            <Text style={styles.quoteRemove}>✕</Text>
+          </Pressable>
+        </View>
+      ) : (
+        <Pressable
+          accessibilityRole="button"
+          onPress={pickImage}
+          disabled={busy}
+          style={styles.addImage}
+        >
+          <Text style={styles.addImageText}>Add image</Text>
+        </Pressable>
+      )}
       {/* The warning sits between the words and the button: decided after
           writing, before posting, the way it is read - as a line in front of
           the post. */}
@@ -161,14 +251,18 @@ export default function Compose() {
       {note ? <Text style={styles.note}>{note}</Text> : null}
       <Pressable
         onPress={send}
-        disabled={busy || (text.trim().length === 0 && !quote)}
+        disabled={busy || (text.trim().length === 0 && !quote && !image)}
         style={[
           styles.button,
-          (busy || (text.trim().length === 0 && !quote)) && styles.buttonOff,
+          (busy || (text.trim().length === 0 && !quote && !image)) &&
+            styles.buttonOff,
         ]}
       >
         {busy ? (
-          <ActivityIndicator color="#0b1220" />
+          <View style={styles.busyRow}>
+            <ActivityIndicator color="#0b1220" />
+            {status ? <Text style={styles.busyStatus}>{status}</Text> : null}
+          </View>
         ) : (
           <Text style={styles.buttonText}>
             {warned ? 'Post with warning' : 'Post'}
@@ -196,6 +290,12 @@ const styles = StyleSheet.create({
   quoteLabel: { color: '#bad0ff', fontWeight: '600', fontSize: 13 },
   quoteText: { flex: 1, color: '#9fb0d4', fontSize: 13 },
   quoteRemove: { color: '#7283aa', fontSize: 14 },
+  imageRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  imageThumb: { width: 72, height: 72, borderRadius: 10 },
+  addImage: { paddingVertical: 6, alignSelf: 'flex-start' },
+  addImageText: { color: '#89a8ff', fontSize: 14, fontWeight: '600' },
+  busyRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  busyStatus: { color: '#0b1220', fontWeight: '700', fontSize: 15 },
   screen: { flex: 1, backgroundColor: '#0b1220', padding: 20, gap: 12 },
   input: {
     flex: 1,
