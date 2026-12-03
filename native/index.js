@@ -8,7 +8,7 @@ import 'react-native-get-random-values';
 
 import { registerRootComponent } from 'expo';
 import { Platform } from 'react-native';
-import { onAppEvent } from '../src/common/app-events';
+import { emitAppEvent, onAppEvent } from '../src/common/app-events';
 import { setSha256, setSignatureCheck } from '../src/common/event-filter';
 import { kvGet } from '../src/common/kv';
 import { clearMuteList, loadCachedMuteList } from '../src/common/mute-state';
@@ -102,7 +102,12 @@ if (NoxCrypto?.verifySchnorr) {
 if (NoxCrypto) {
   setSha256((text) => NoxCrypto.sha256Hex(text));
 }
-void restoreSessionPrivateKey().then(startForCurrentSession);
+// Screens that offer to post read the key while rendering; the event draws
+// them again once it is there, since this resolves after the first frame.
+void restoreSessionPrivateKey().then(() => {
+  startForCurrentSession();
+  emitAppEvent('signing-key-restored');
+});
 
 /**
  * Signing in as somebody else is not a refresh.

@@ -15,28 +15,21 @@
 
 import type { NavigationProp, RouteProp } from '@react-navigation/native';
 import { useNavigation, useRoute } from '@react-navigation/native';
-import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useEffect, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { getSessionPrivateKey } from '../../src/common/session';
-import type { RootStackParamList, TabParamList } from '../App';
-import { useSessionVersion } from '../lib/use-session-version';
+import type { TabParamList } from '../App';
+import ComposeButton from '../components/ComposeButton';
 import Global from './Global';
 import Home from './Home';
 
 type Which = 'home' | 'global';
 
 export default function Feed() {
-  const navigation =
-    useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const [which, setWhich] = useState<Which>('home');
   const insets = useSafeAreaInsets();
   const [globalMounted, setGlobalMounted] = useState(false);
-  // Read below at render; this is what makes the read happen again after a
-  // sign-in, rather than on the next restart.
-  useSessionVersion();
 
   // The choice is kept in the route too, so a link naming a list always
   // differs from it when it differs from what is on screen.
@@ -86,16 +79,7 @@ export default function Feed() {
         </View>
       ) : null}
 
-      {/* Only with a key. A compose button that opens a screen which can only
-          say "not signed in" is a worse answer than not offering it. */}
-      {getSessionPrivateKey() ? (
-        <Pressable
-          onPress={(): void => navigation.navigate('Compose')}
-          style={[styles.fab, { bottom: insets.bottom + TAB_BAR + 16 }]}
-        >
-          <Text style={styles.fabText}>✎</Text>
-        </Pressable>
-      ) : null}
+      <ComposeButton bottom={insets.bottom + TAB_BAR + 16} />
     </View>
   );
 }
@@ -130,17 +114,4 @@ const styles = StyleSheet.create({
   segmentTextOn: { color: '#e8eeff', fontSize: 13, fontWeight: '700' },
   pane: { flex: 1 },
   hidden: { display: 'none' },
-  fab: {
-    position: 'absolute',
-    right: 20,
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    backgroundColor: '#89a8ff',
-    alignItems: 'center',
-    justifyContent: 'center',
-    elevation: 6,
-    zIndex: 10,
-  },
-  fabText: { color: '#0b1220', fontSize: 24, fontWeight: '700' },
 });

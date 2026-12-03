@@ -22,6 +22,8 @@
 export type AppEventName =
   | 'app-route-changed'
   | 'session-changed'
+  /** The signing key finished loading from the credential store at start-up. */
+  | 'signing-key-restored'
   /** A note of the viewer's own reached a relay. */
   | 'note-published'
   | 'mute-list-updated'
