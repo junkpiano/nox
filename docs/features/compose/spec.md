@@ -8,7 +8,9 @@ someone else had already uploaded.
 
 ## Behaviour
 
-- The Compose screen opens from the timeline, or from a post's Quote.
+- The Compose screen opens from the ✎ button on the timeline and on every
+  profile, or from a post's Quote. The ✎ button shows only when you are
+  signed in with a key.
 - It has the text, an optional content warning with a reason, and, when
   quoting, the quoted post with a ✕ to drop it.
 - **Add image** opens the system photo picker, limited to images. One image
@@ -40,6 +42,10 @@ someone else had already uploaded.
   the quote follows as on the web.
 - COMPOSE-6: When the upload fails, nothing is published, and the words and
   the image stay on the screen with the reason shown.
+- COMPOSE-7: Signed in with a key, the ✎ button is on the timeline right
+  after the app opens, without first visiting another screen.
+- COMPOSE-8: Signed in with a key, the ✎ button is on every profile screen,
+  your own and other people's, and opens a new note.
 
 ## Not doing
 
