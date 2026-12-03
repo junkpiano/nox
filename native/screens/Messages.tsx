@@ -30,6 +30,7 @@ import type { RootStackParamList } from '../App';
 import EmojiText from '../components/EmojiText';
 import type { ConversationRow } from '../lib/messages';
 import { loadConversations, resolveRecipient } from '../lib/messages';
+import { useSessionVersion } from '../lib/use-session-version';
 
 type Nav = NativeStackNavigationProp<RootStackParamList>;
 
@@ -55,6 +56,7 @@ export default function Messages() {
   const [resolving, setResolving] = useState(false);
   const [note, setNote] = useState('');
 
+  useSessionVersion();
   const canSign = getSessionPrivateKey() !== null;
   const viewer = viewerPubkey();
 

@@ -1,4 +1,5 @@
 import { canWrite } from '../../src/common/signer';
+import ComposeButton from '../components/ComposeButton';
 import type { TimelineFilter } from '../lib/home-timeline';
 import { guardWrite, signInPrompt } from '../lib/read-only';
 /**
@@ -28,6 +29,9 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { onAppEvent } from '../../src/common/app-events';
 import type { TimelineKey } from '../../src/common/db/types';
 import { kvGet } from '../../src/common/kv';
 import { isMuted } from '../../src/common/mute-state';
@@ -57,7 +61,12 @@ import {
   setFollowing,
   UnknownFollowListError,
 } from '../lib/interact';
-import { loadProfile, type Profile as ProfileData } from '../lib/profile';
+import {
+  loadProfile,
+  type Profile as ProfileData,
+  parseProfile,
+} from '../lib/profile';
+import type { ProfileUpdate } from '../lib/profile-edit';
 import { useOlderPosts } from '../lib/use-older-posts';
 import { useOwnReactions } from '../lib/use-own-reactions';
 import { useUserStatus, useUserStatuses } from '../lib/use-user-statuses';
@@ -79,6 +88,23 @@ function viewerPubkey(): PubkeyHex | null {
  * would show the wrong verb for a second and invite a tap that undoes what the
  * person already has.
  */
+/** On your own profile, where Follow would be: the way to change it. */
+function EditProfileButton({ target }: { target: PubkeyHex }) {
+  const viewer = viewerPubkey();
+  const navigation =
+    useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  if (!viewer || viewer !== target || !canWrite()) return null;
+  return (
+    <Pressable
+      onPress={(): void => navigation.navigate('EditProfile')}
+      style={styles.follow}
+      accessibilityRole="button"
+    >
+      <Text style={styles.followText}>Edit profile</Text>
+    </Pressable>
+  );
+}
+
 function FollowButton({ target }: { target: PubkeyHex }) {
   const viewer = viewerPubkey();
   const [following, setFollowingState] = useState<boolean | null>(null);
@@ -463,6 +489,7 @@ function Header({ profile }: { profile: ProfileData }) {
         ) : null}
 
         <FollowButton target={profile.pubkey} />
+        <EditProfileButton target={profile.pubkey} />
         <View style={styles.quietActions}>
           <ZapLink target={profile.pubkey} />
           <MuteButton target={profile.pubkey} />
@@ -529,6 +556,7 @@ export function ProfileView({ pubkey }: { pubkey: PubkeyHex }) {
   const [decorating, setDecorating] = useState(true);
   const [replies, setReplies] = useState(false);
   const active: boolean = useIsFocused();
+  const insets = useSafeAreaInsets();
   // Both kinds come in one timeline; the switch only chooses which is shown.
   // A repost is a post: it answers nobody.
   const shown: TimelinePost[] = useMemo(
@@ -569,6 +597,26 @@ export function ProfileView({ pubkey }: { pubkey: PubkeyHex }) {
     (post: TimelinePost): void =>
       navigation.push('Profile', { pubkey: post.pubkey }),
     [navigation],
+  );
+
+  // A profile you just published is shown as published. Not read back from
+  // the relays: one that refused it still holds the old copy and may answer
+  // first.
+  useEffect(
+    (): (() => void) =>
+      onAppEvent('profile-updated', (detail: unknown): void => {
+        const update = detail as ProfileUpdate | undefined;
+        if (update?.pubkey !== pubkey) return;
+        setData((previous) =>
+          previous
+            ? {
+                ...previous,
+                profile: parseProfile(pubkey, update.content, update.tags),
+              }
+            : previous,
+        );
+      }),
+    [pubkey],
   );
 
   useEffect(() => {
@@ -655,60 +703,65 @@ export function ProfileView({ pubkey }: { pubkey: PubkeyHex }) {
   }
 
   return (
-    <FlatList
-      style={styles.screen}
-      data={shown}
-      keyExtractor={(post: TimelinePost) => post.key}
-      ListHeaderComponent={
-        <>
-          <Header profile={data.profile} />
-          <View style={styles.switcher}>
-            {[false, true].map((option: boolean) => {
-              const on: boolean = option === replies;
-              return (
-                <Pressable
-                  key={String(option)}
-                  onPress={(): void => setReplies(option)}
-                  // Drawn like Following / Global; touched like a 48 dp target.
-                  hitSlop={{ top: 7, bottom: 7 }}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: on }}
-                  style={[styles.segment, on && styles.segmentOn]}
-                >
-                  <Text style={on ? styles.segmentTextOn : styles.segmentText}>
-                    {option ? 'Replies' : 'Posts'}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </View>
-        </>
-      }
-      ListEmptyComponent={
-        <Text style={styles.empty}>
-          {replies
-            ? 'No replies found on these relays.'
-            : 'No posts found on these relays.'}
-        </Text>
-      }
-      ItemSeparatorComponent={() => <View style={styles.sep} />}
-      {...olderPostsListProps(older)}
-      ListFooterComponent={
-        <TimelineFooter state={older} hasPosts={rows.length > 0} />
-      }
-      // The same card the timelines draw. A profile is a timeline; it had a
-      // stripped-down renderer of its own for no reason but having been
-      // written second, and it showed - no time, no actions, no pictures.
-      renderItem={({ item }: { item: TimelinePost }) => (
-        <PostRow
-          post={item}
-          status={statuses.get(item.pubkey) ?? null}
-          own={own}
-          onOpenThread={openThread}
-          onOpenProfile={openProfile}
-        />
-      )}
-    />
+    <View style={styles.screen}>
+      <FlatList
+        style={styles.screen}
+        data={shown}
+        keyExtractor={(post: TimelinePost) => post.key}
+        ListHeaderComponent={
+          <>
+            <Header profile={data.profile} />
+            <View style={styles.switcher}>
+              {[false, true].map((option: boolean) => {
+                const on: boolean = option === replies;
+                return (
+                  <Pressable
+                    key={String(option)}
+                    onPress={(): void => setReplies(option)}
+                    // Drawn like Following / Global; touched like a 48 dp target.
+                    hitSlop={{ top: 7, bottom: 7 }}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: on }}
+                    style={[styles.segment, on && styles.segmentOn]}
+                  >
+                    <Text
+                      style={on ? styles.segmentTextOn : styles.segmentText}
+                    >
+                      {option ? 'Replies' : 'Posts'}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </>
+        }
+        ListEmptyComponent={
+          <Text style={styles.empty}>
+            {replies
+              ? 'No replies found on these relays.'
+              : 'No posts found on these relays.'}
+          </Text>
+        }
+        ItemSeparatorComponent={() => <View style={styles.sep} />}
+        {...olderPostsListProps(older)}
+        ListFooterComponent={
+          <TimelineFooter state={older} hasPosts={rows.length > 0} />
+        }
+        // The same card the timelines draw. A profile is a timeline; it had a
+        // stripped-down renderer of its own for no reason but having been
+        // written second, and it showed - no time, no actions, no pictures.
+        renderItem={({ item }: { item: TimelinePost }) => (
+          <PostRow
+            post={item}
+            status={statuses.get(item.pubkey) ?? null}
+            own={own}
+            onOpenThread={openThread}
+            onOpenProfile={openProfile}
+          />
+        )}
+      />
+      <ComposeButton bottom={insets.bottom + 16} />
+    </View>
   );
 }
 

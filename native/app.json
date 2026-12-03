@@ -44,6 +44,18 @@
       "favicon": "./assets/favicon.png"
     },
     "scheme": ["nox", "nostr", "web+nostr"],
-    "plugins": ["expo-status-bar", "expo-secure-store", "expo-sqlite"]
+    "plugins": [
+      "expo-status-bar",
+      "expo-secure-store",
+      "expo-sqlite",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "nox opens your photos so you can attach one to a post.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
+    ]
   }
 }

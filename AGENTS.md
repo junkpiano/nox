@@ -249,7 +249,10 @@ Netlify picks one by detection, and it carries the SPA redirect that
 The OGP proxy (a separate Worker, `junkpiano/nostr-proxy`) answers with a CORS
 header only for origins it knows. `nox.garden`, the preview site and its
 `<alias>--` namespace are allowed there; a new deploy origin needs a change in
-that repository or every link card on it fails silently.
+that repository or every link card on it fails silently. The desktop app
+reaches it through Tauri's HTTP client, which CORS does not bind, so its
+origin needs no entry - but a worker that refused unknown origins outright,
+rather than only withholding the header, would break its link cards too.
 
 ## Platforms
 
@@ -304,10 +307,28 @@ These were each found the hard way; the workaround is already in the code.
 - **`env(safe-area-inset-*)` is always 0 in Android's WebView**, even under
   edge-to-edge. `MainActivity` pads the content view from the real
   `WindowInsets` instead. The CSS is still correct for iOS and the web.
+- **The CSP lives in `tauri.conf.json`**, not in `public/_headers`, which
+  only the web servers read. The two policies are kept the same apart from
+  Tauri's IPC in `connect-src`. Tauri adds a nonce to every directive it
+  touches, and a nonce makes browsers ignore `'unsafe-inline'`, so
+  `style-src` is excluded with `dangerousDisableAssetCspModification` or
+  the `style="..."` attributes in `index.html` stop applying.
 - **Service workers cannot be registered** from the custom protocol origin, so
   background sync is web-only and skipped natively.
-- **CORS does not apply** to requests issued from Rust, so OGP, oEmbed and LNURL
-  are fetched directly on native and through the proxy worker on web.
+- **CORS does not apply** to requests issued from Rust, so LNURL is fetched
+  directly on native. Link cards (OGP) still go through the proxy worker on
+  every platform: a URL from somebody else's post, fetched by the reader's own
+  device, could reach the reader's own network.
+- **The HTTP plugin refuses local hosts in Rust.** `capabilities/default.json`
+  denies the names `isPublicWebUrl` refuses (single-label, `.localhost`,
+  `.local`, `.internal`) and every IP literal, public ones too: a pattern
+  cannot tell ranges apart, and nothing nox fetches is a bare address.
+  `scopeRedirects` applies the
+  same list to any redirect the plugin follows itself, including one to
+  `http:`, which is refused. The plugin ignores `redirect: 'manual'`, so
+  `crossOriginFetch` turns it into `maxRedirections: 0` and `fetchPublic` sees
+  every hop. Each deny pattern needs a `:*` twin, or an explicit port slips
+  past it. `scopeRedirects` needs plugin 2.9; older ones refuse the config.
 - **Tauri does not populate `ndk_context`**, which the Android keyring backend
   needs, and that backend *panics* rather than returning an error when it is
   missing. `secret_store.rs` defers store creation and wraps it in

@@ -716,7 +716,7 @@ export default function PostList({
           ListHeaderComponent={
             pendingCount > 0 ? (
               <NewPostsRow count={pendingCount} onPress={showNew} />
-            ) : null
+            ) : undefined
           }
           renderItem={({ item }: { item: TimelinePost }) => (
             <PostRow
@@ -738,7 +738,7 @@ export default function PostList({
           ListFooterComponent={
             older ? (
               <TimelineFooter state={older} hasPosts={posts.length > 0} />
-            ) : null
+            ) : undefined
           }
           ItemSeparatorComponent={() => <View style={styles.sep} />}
           refreshControl={

@@ -1,4 +1,4 @@
-import { requireOptionalNativeModule } from 'expo-modules-core';
+import { requireOptionalNativeModule } from 'expo';
 
 interface NoxCrypto {
   /** Android only: iOS checks signatures in JavaScript for now. */

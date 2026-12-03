@@ -1,6 +1,12 @@
 import type { NostrEvent, PubkeyHex } from '../../types/nostr';
 import { signWithSession } from './signer.js';
 
+/** What FormData takes: a File on the web; `{ uri, name, type }` in React Native. */
+export type UploadFile = Blob | { uri: string; name: string; type: string };
+export type SignEvent = (
+  draft: Omit<NostrEvent, 'id' | 'sig'>,
+) => Promise<NostrEvent>;
+
 const UPLOAD_URL = 'https://nostrcheck.me/api/v2/media';
 
 export interface ImageUploadResult {
@@ -12,6 +18,7 @@ async function buildNip98AuthToken(
   method: string,
   pubkey: PubkeyHex,
   getPrivateKey: () => Uint8Array | null,
+  sign: SignEvent,
 ): Promise<string> {
   const unsignedEvent = {
     kind: 27235,
@@ -24,31 +31,29 @@ async function buildNip98AuthToken(
     content: '',
   };
 
-  let signedEvent: NostrEvent;
-  const _hasExtension: boolean = Boolean(
-    (window as unknown as { nostr?: { signEvent?: unknown } }).nostr?.signEvent,
-  );
-
-  signedEvent = await signWithSession(unsignedEvent);
+  const signedEvent: NostrEvent = await sign(unsignedEvent);
 
   return btoa(JSON.stringify(signedEvent));
 }
 
 export async function uploadImage(
-  file: File,
+  file: UploadFile,
   pubkey: PubkeyHex,
   getPrivateKey: () => Uint8Array | null,
+  sign: SignEvent = signWithSession,
 ): Promise<ImageUploadResult> {
   const authToken: string = await buildNip98AuthToken(
     UPLOAD_URL,
     'POST',
     pubkey,
     getPrivateKey,
+    sign,
   );
 
   const formData: FormData = new FormData();
   formData.append('uploadtype', 'media');
-  formData.append('file', file);
+  // React Native's FormData reads { uri, name, type } in place of a Blob.
+  formData.append('file', file as Blob);
 
   const response: Response = await fetch(UPLOAD_URL, {
     method: 'POST',

@@ -22,6 +22,8 @@
 export type AppEventName =
   | 'app-route-changed'
   | 'session-changed'
+  /** The signing key finished loading from the credential store at start-up. */
+  | 'signing-key-restored'
   /** A note of the viewer's own reached a relay. */
   | 'note-published'
   | 'mute-list-updated'
@@ -31,6 +33,8 @@ export type AppEventName =
   | 'interests-updated'
   /** The viewer's follow list, found on the relays, differs from the one remembered. */
   | 'follows-updated'
+  /** The viewer published a new profile (kind 0): their profile screen shows it as published. */
+  | 'profile-updated'
   | 'dm-messages-updated'
   | 'wallet-connection-changed'
   | 'relays-updated'
