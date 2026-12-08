@@ -38,9 +38,8 @@
  * whole canvas, but it is still measured against the root's box, which grows
  * with the page just the same.
  *
- * So it is drawn on a layer fixed to the viewport, the way the grid and the
- * glow above it already are. Behind that layer sits a flat colour, which is
- * what shows if a page is pulled past its end.
+ * So it is drawn on a layer fixed to the viewport. Behind that layer sits a
+ * flat colour, which is what shows if a page is pulled past its end.
  */
 html {
   background-color: var(--nox-bg-0);
@@ -52,63 +51,13 @@ html::before {
   inset: 0;
   z-index: -2;
   pointer-events: none;
-  background:
-    radial-gradient(
-      circle at top left,
-      rgba(114, 229, 255, 0.16),
-      transparent 28%
-    ),
-    radial-gradient(
-      circle at 85% 12%,
-      rgba(137, 168, 255, 0.16),
-      transparent 24%
-    ),
-    radial-gradient(
-      circle at 50% 110%,
-      rgba(116, 92, 255, 0.16),
-      transparent 38%
-    ),
-    linear-gradient(180deg, #060916 0%, #091124 38%, #040713 100%);
+  background: linear-gradient(180deg, #060916 0%, #091124 38%, #040713 100%);
 }
 
 body.theme-nox {
   min-height: 100vh;
   color: var(--nox-text);
   font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
-}
-
-body.theme-nox::before,
-body.theme-nox::after {
-  content: "";
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-}
-
-body.theme-nox::before {
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: radial-gradient(circle at center, black 42%, transparent 88%);
-  opacity: 0.3;
-}
-
-body.theme-nox::after {
-  background:
-    radial-gradient(
-      circle at 16% 20%,
-      rgba(114, 229, 255, 0.12),
-      transparent 18%
-    ),
-    radial-gradient(
-      circle at 80% 28%,
-      rgba(137, 168, 255, 0.14),
-      transparent 16%
-    );
-  filter: blur(42px);
-  opacity: 0.8;
 }
 
 body.theme-nox ::selection {
@@ -137,28 +86,7 @@ body.theme-nox textarea {
   position: relative;
   overflow: hidden;
   border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-  background:
-    linear-gradient(135deg, rgba(11, 18, 38, 0.96), rgba(7, 12, 27, 0.9)),
-    radial-gradient(
-      circle at top right,
-      rgba(137, 168, 255, 0.18),
-      transparent 36%
-    );
-}
-
-.nox-header::before {
-  content: "";
-  position: absolute;
-  inset: -20% -10% auto;
-  height: 180px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(114, 229, 255, 0.18),
-    transparent
-  );
-  transform: rotate(-6deg);
-  filter: blur(24px);
+  background: rgb(10, 16, 33);
 }
 
 .nox-header-shell {
@@ -204,38 +132,6 @@ body.theme-nox textarea {
   justify-items: end;
 }
 
-.nox-chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.6rem;
-}
-
-.nox-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.52rem 0.9rem;
-  border: 1px solid rgba(148, 163, 184, 0.14);
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.6);
-  color: #d6e4ff;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  backdrop-filter: blur(14px);
-}
-
-.nox-chip::before {
-  content: "";
-  width: 0.48rem;
-  height: 0.48rem;
-  border-radius: 999px;
-  background: linear-gradient(135deg, var(--nox-cyan), var(--nox-accent));
-  box-shadow: 0 0 14px rgba(114, 229, 255, 0.45);
-}
-
 .nox-status-line {
   color: var(--nox-text-dim);
   font-size: 0.82rem;
@@ -247,25 +143,8 @@ body.theme-nox textarea {
   overflow: hidden;
   border: 1px solid var(--nox-border);
   border-radius: 1.5rem;
-  background: linear-gradient(
-    180deg,
-    rgba(17, 26, 51, 0.9),
-    rgba(8, 14, 29, 0.9)
-  );
+  background: rgba(12, 20, 40, 0.9);
   box-shadow: var(--nox-shadow);
-  backdrop-filter: blur(18px);
-}
-
-.nox-panel::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.03),
-    transparent 30%
-  );
-  pointer-events: none;
 }
 
 .nox-nav-stack {
@@ -1127,8 +1006,7 @@ main {
     align-items: start;
   }
 
-  .nox-header-meta,
-  .nox-chip-row {
+  .nox-header-meta {
     justify-items: start;
     justify-content: flex-start;
   }
@@ -1456,14 +1334,6 @@ main {
    --------------------------------------------------------------------------- */
 
 @media (max-width: 1023px) {
-  /* Decorative only. The grid and glow exist to make a wide page feel
-     composed; on a phone they sit behind content that already fills the
-     screen. */
-  body.theme-nox::before,
-  body.theme-nox::after {
-    display: none;
-  }
-
   /* The cards already run edge to edge - they carry their own reading margin
      and their separators are meant to reach the screen. What was holding them
      off it was the page gutter around them, which is a desktop measure. */
@@ -1898,9 +1768,6 @@ main {
     border: none;
     background: transparent;
     box-shadow: none;
-  }
-  .route-event .nox-feed-panel::before {
-    display: none;
   }
 }
 
