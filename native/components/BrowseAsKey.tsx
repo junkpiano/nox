@@ -46,7 +46,7 @@ export default function BrowseAsKey({
 
   return (
     <View style={styles.box}>
-      <Text style={styles.kicker}>JUST LOOKING?</Text>
+      <Text style={styles.label}>Browse with a public key</Text>
       <TextInput
         value={text}
         onChangeText={(next: string): void => {
@@ -80,12 +80,7 @@ const styles = StyleSheet.create({
     borderStyle: 'dashed',
     borderColor: 'rgba(148,163,184,0.35)',
   },
-  kicker: {
-    color: '#7fd5ff',
-    fontSize: 11,
-    fontWeight: '700',
-    letterSpacing: 2.5,
-  },
+  label: { color: '#b9c6de', fontSize: 13, fontWeight: '600' },
   input: {
     borderWidth: 1,
     borderColor: '#25406e',
