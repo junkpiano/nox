@@ -86,7 +86,7 @@ export function loadRelaysPage(options: RelaysPageOptions): void {
           <input id="relay-input" type="text" placeholder="wss://relay.example.com"
             class="border border-gray-300 rounded-lg px-4 py-2 flex-1 text-gray-700" />
           <button id="relay-add"
-            class="bg-gradient-to-r from-slate-800 via-indigo-900 to-purple-950 hover:from-slate-900 hover:via-indigo-950 hover:to-purple-950 text-white font-semibold py-2 px-4 rounded-lg transition-colors shadow-lg">
+            class="bg-indigo-700 hover:bg-indigo-800 text-white font-semibold py-2 px-4 rounded-lg transition-colors shadow">
             Add
           </button>
         </div>
