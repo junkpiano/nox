@@ -48,7 +48,7 @@ export default function About() {
         { paddingBottom: 24 + insets.bottom },
       ]}
     >
-      <Text style={styles.heading}>A practical relay client</Text>
+      <Text style={styles.heading}>How nox works</Text>
       <Text style={styles.body}>
         nox talks to your relays directly. There is no server in the middle, no
         account, and your key stays on this phone. What you see comes from the
