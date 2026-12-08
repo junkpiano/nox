@@ -174,8 +174,30 @@ export function readTopicTags(tags: string[][]): Set<string> {
  * `topics` are the hashtags the post declares (`readTopicTags`). A number
  * on its own becomes a hashtag only when it is one of them.
  */
-/** What `parseReferences` asks of a topic list: whether it holds a tag. */
-type Topics = { has(tag: string): boolean };
+/**
+ * What `parseReferences` asks of a topic list: whether it holds a tag, and,
+ * when it can say, which tags it holds.
+ */
+type Topics = { has(tag: string): boolean; values?(): Iterable<string> };
+
+/**
+ * The longest declared topic that `rest` (the text after a `#`) starts with
+ * and that ends where a word does, if it is longer than `typed`. A symbol
+ * such as `×` ends a hashtag, but a `t` tag of `ねこ×いぬ` says the
+ * author meant all of it.
+ */
+function declaredHashtag(rest: string, typed: string, topics?: Topics): string {
+  let best: string = typed;
+  for (const topic of topics?.values?.() ?? []) {
+    if (topic.length <= best.length || /\s/u.test(topic)) continue;
+    const head: string = rest.slice(0, topic.length);
+    const next: string = rest.charAt(topic.length);
+    if (head.toLowerCase() === topic && !/[\p{L}\p{N}_]/u.test(next)) {
+      best = head;
+    }
+  }
+  return best;
+}
 
 /**
  * The tags a post should carry for what is written in it.
@@ -285,7 +307,7 @@ function parseReferences(content: string, topics?: Topics): ContentSegment[] {
   PATTERN.lastIndex = 0;
   let match: RegExpExecArray | null = PATTERN.exec(content);
   while (match !== null) {
-    const [whole, reference, rawUrl, hashtag] = match;
+    const [whole, reference, rawUrl, typedHashtag] = match;
     const start: number = match.index;
 
     if (reference !== undefined) {
@@ -334,10 +356,15 @@ function parseReferences(content: string, topics?: Topics): ContentSegment[] {
       }
     }
 
-    if (hashtag !== undefined) {
+    if (typedHashtag !== undefined) {
       // The pattern consumes the character before the `#` so a URL fragment
       // or a word ending in one is not a tag. That character is text.
       const hashStart: number = start + whole.indexOf('#');
+      const hashtag: string = declaredHashtag(
+        content.slice(hashStart + 1),
+        typedHashtag,
+        topics,
+      );
       // A tag needs a letter in it, or the post's own `t` tag saying it is
       // one. "#695" in a Wordle score is a number somebody wrote, and
       // linking it sends the reader to an empty search; "#733" that the

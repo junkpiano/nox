@@ -15,6 +15,7 @@ import type { ContentSegment } from '../src/common/content-segments.js';
 import {
   parseContentSegments,
   partitionContent,
+  readTopicTags,
   withContentTags,
 } from '../src/common/content-segments.js';
 
@@ -191,6 +192,35 @@ test('segments: a tag with digits in it is still a tag', () => {
   const tag = segments.find((s) => s.kind === 'hashtag');
   assert.ok(tag && tag.kind === 'hashtag');
   assert.equal(tag.tag, 'web3');
+});
+
+test('segments: a symbol ends a hashtag the post does not declare', () => {
+  const segments = parseContentSegments('#ねこ×いぬ です');
+  const tags = segments.filter((s) => s.kind === 'hashtag');
+  assert.deepEqual(
+    tags.map((s) => s.text),
+    ['#ねこ'],
+  );
+});
+
+test('segments: a hashtag runs on to the t tag the post declares', () => {
+  const content = '#ねこ×いぬ  です #ねこ×いぬたち';
+  const segments = parseContentSegments(
+    content,
+    undefined,
+    readTopicTags([['t', 'ねこ×いぬ']]),
+  );
+  const tags = segments.filter((s) => s.kind === 'hashtag');
+  // The second one goes on past the tag, so it is not that tag: it stops
+  // at the symbol as before.
+  assert.deepEqual(
+    tags.map((s) => (s.kind === 'hashtag' ? [s.text, s.tag] : [])),
+    [
+      ['#ねこ×いぬ', 'ねこ×いぬ'],
+      ['#ねこ', 'ねこ'],
+    ],
+  );
+  assert.equal(rebuild(segments), content);
 });
 
 // --- quotes ------------------------------------------------------------------
