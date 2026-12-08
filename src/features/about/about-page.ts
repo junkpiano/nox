@@ -88,42 +88,12 @@ export function loadAboutPage(options: AboutPageOptions): void {
   options.output.innerHTML = `
     <article class="space-y-6 text-sm text-gray-700 leading-relaxed">
       <section class="bg-white border border-gray-200 rounded-lg p-5">
-        <h3 class="text-lg font-bold text-gray-900 mb-2">A Practical Relay Client</h3>
+        <h3 class="text-lg font-bold text-gray-900 mb-2">How nox works</h3>
         <p>
-          nox is built as a fast single-page web client focused on reliability and day-to-day use.
-          It keeps the protocol visible, avoids heavy abstractions, and gives you direct control over
-          relays, identity, and timelines.
+          nox talks to your relays directly. There is no server in the middle and
+          no account, and your key stays on your device. What you see comes from
+          the relays you chose.
         </p>
-      </section>
-
-      <section class="bg-white border border-gray-200 rounded-lg p-5">
-        <h3 class="text-lg font-bold text-gray-900 mb-3">How It Works</h3>
-        <div class="nox-welcome-grid">
-          <div class="nox-feature-card">
-            <strong>Direct relay view</strong>
-            <span>Posts come from your configured relay set, not from an app server in the middle.</span>
-          </div>
-          <div class="nox-feature-card">
-            <strong>Cache-first rendering</strong>
-            <span>IndexedDB keeps feeds, profiles, and timelines close for faster revisits.</span>
-          </div>
-          <div class="nox-feature-card">
-            <strong>Protocol-visible UI</strong>
-            <span>Relay management, reply context, NIP-65, and profile identity stay accessible.</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="bg-indigo-50 border border-indigo-200 rounded-lg p-5">
-        <h3 class="text-base font-bold text-indigo-900 mb-3">What Makes nox Different</h3>
-        <ul class="space-y-2 list-disc list-inside">
-          <li><span class="font-semibold">Relay-first controls:</span> full relay list management, health checks, and one-click post broadcast to newly added relays.</li>
-          <li><span class="font-semibold">Protocol-forward rendering:</span> native support for NIP-30 custom emoji in posts, reactions, and profile metadata.</li>
-          <li><span class="font-semibold">Efficient timeline behavior:</span> background sync, timeline caching, and route guards to avoid stale updates during rapid navigation.</li>
-          <li><span class="font-semibold">Performance mode:</span> energy-saving mode that replaces heavy inline media with lightweight links.</li>
-          <li><span class="font-semibold">No lock-in identity model:</span> works with browser extension signing and local session key flow.</li>
-          <li><span class="font-semibold">Readable event views:</span> reply context, referenced-event cards, and OGP preview support in one feed.</li>
-        </ul>
       </section>
 
       <section class="bg-sky-50 border border-sky-200 rounded-lg p-5">
@@ -132,15 +102,6 @@ export function loadAboutPage(options: AboutPageOptions): void {
           ${renderNipList()}
         </ul>
       </section>
-
-      <section class="bg-gray-50 border border-gray-200 rounded-lg p-5">
-	        <h3 class="text-base font-bold text-gray-900 mb-2">Design Goal</h3>
-	        <p>
-	          nox prioritizes transparency over magic: when something happens on the network, you can
-	          usually trace it in the UI. The goal is a client that stays simple enough to trust while
-	          still being capable enough for serious daily use.
-	        </p>
-	      </section>
 
 	      <section class="bg-white border border-gray-200 rounded-lg p-5">
 	        <h3 class="text-base font-bold text-gray-900 mb-2">Privacy and Terms</h3>
