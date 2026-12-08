@@ -1276,10 +1276,6 @@ main {
 
   /* A branded masthead costs a fifth of a phone screen and tells the user
      nothing they do not already know. Collapse it to a slim bar. */
-  .nox-header .nox-kicker {
-    display: none;
-  }
-
   .nox-header .nox-title {
     font-size: 1.25rem;
     line-height: 1.2;
@@ -1361,7 +1357,6 @@ main {
   }
 
   /* The wordmark is on the launcher icon and the app switcher already. */
-  .nox-header .nox-kicker,
   .nox-header .nox-title {
     display: none;
   }
