@@ -88,8 +88,8 @@ export default function Relays() {
 
   return (
     <View style={styles.screen}>
-      <Text style={styles.intro}>Servers used to send and receive posts.</Text>
-      <View style={styles.adder}>
+      <Text style={[styles.intro, column]}>Servers used to send and receive posts.</Text>
+      <View style={[styles.adder, column]}>
         <TextInput
           value={draft}
           onChangeText={setDraft}

@@ -161,7 +161,7 @@ export default function Search() {
 
   return (
     <View style={styles.screen}>
-      <View style={styles.bar}>
+      <View style={[styles.bar, column]}>
         <TextInput
           value={query}
           onChangeText={setQuery}

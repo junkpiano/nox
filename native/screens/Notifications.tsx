@@ -212,7 +212,7 @@ export default function Notifications() {
   }
 
   const switcher = (
-    <View style={styles.switcher}>
+    <View style={[styles.switcher, column]}>
       {(['all', 'following'] as NotificationScope[]).map(
         (option: NotificationScope) => {
           const on: boolean = option === scope;
@@ -252,7 +252,7 @@ export default function Notifications() {
     <View style={styles.screen}>
       {switcher}
       {scoped.scope === 'following-unavailable' ? (
-        <Text style={styles.notice}>
+        <Text style={[styles.notice, column]}>
           Your follow list could not be read, so everything is shown.
         </Text>
       ) : null}

@@ -152,6 +152,7 @@ export default function Chat({ route }: { route: ChatRoute }) {
       <View
         style={[
           styles.composer,
+          column,
           {
             // iOS is moved by the avoiding view above; Android, edge to
             // edge, is not moved by anything, so the composer pads itself.

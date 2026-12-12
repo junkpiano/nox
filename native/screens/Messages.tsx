@@ -138,7 +138,7 @@ export default function Messages() {
 
   return (
     <View style={styles.screen}>
-      <View style={styles.compose}>
+      <View style={[styles.compose, column]}>
         <TextInput
           value={draft}
           onChangeText={setDraft}
