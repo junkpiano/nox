@@ -23,6 +23,7 @@ import type { TabParamList } from '../App';
 import ComposeButton from '../components/ComposeButton';
 import Global from './Global';
 import Home from './Home';
+import { column } from '../lib/column';
 
 type Which = 'home' | 'global';
 
@@ -53,7 +54,7 @@ export default function Feed() {
 
   return (
     <View style={styles.screen}>
-      <View style={styles.switcher}>
+      <View style={[styles.switcher, column]}>
         {(['home', 'global'] as Which[]).map((option: Which) => {
           const on = option === which;
           return (
