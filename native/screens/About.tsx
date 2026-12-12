@@ -23,6 +23,7 @@ import {
   type SupportedNip,
   ZAP_ADDRESS,
 } from '../../src/common/supported-nips';
+import { column } from '../lib/column';
 
 const SITE: string = 'https://nox.garden';
 
@@ -44,6 +45,7 @@ export default function About() {
     <ScrollView
       style={styles.screen}
       contentContainerStyle={[
+        column,
         styles.content,
         { paddingBottom: 24 + insets.bottom },
       ]}

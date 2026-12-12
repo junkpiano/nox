@@ -40,6 +40,7 @@ import {
 import type { PubkeyHex } from '../../types/nostr';
 import type { RootStackParamList } from '../App';
 import { pictureUrl } from '../lib/avatar';
+import { column } from '../lib/column';
 import {
   loadOwnMetadata,
   NotAcceptedError,
@@ -234,7 +235,7 @@ export default function EditProfile({
         styles.screen,
         Platform.OS === 'android' && { marginBottom: keyboard },
       ]}
-      contentContainerStyle={styles.content}
+      contentContainerStyle={[styles.content, column]}
       keyboardShouldPersistTaps="handled"
       automaticallyAdjustKeyboardInsets
     >

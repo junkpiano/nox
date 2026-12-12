@@ -47,6 +47,7 @@ import type { PubkeyHex } from '../../types/nostr';
 import type { RootStackParamList } from '../App';
 import PostList from '../components/PostList';
 import { pictureUrl } from '../lib/avatar';
+import { column } from '../lib/column';
 import { searchPosts, type TimelinePost } from '../lib/home-timeline';
 import { searchUsers } from '../lib/user-search';
 
@@ -160,7 +161,7 @@ export default function Search() {
 
   return (
     <View style={styles.screen}>
-      <View style={styles.bar}>
+      <View style={[styles.bar, column]}>
         <TextInput
           value={query}
           onChangeText={setQuery}
@@ -208,6 +209,7 @@ export default function Search() {
         </View>
       ) : !query.trim() ? (
         <FlatList
+          contentContainerStyle={column}
           data={hashtags}
           keyExtractor={(tag: string): string => tag}
           ListHeaderComponent={
@@ -255,6 +257,7 @@ export default function Search() {
         />
       ) : (
         <FlatList
+          contentContainerStyle={column}
           data={results}
           keyExtractor={(r: UserSearchResult) => r.pubkey}
           ItemSeparatorComponent={() => <View style={styles.sep} />}

@@ -31,11 +31,11 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { StatusBar } from 'expo-status-bar';
 import { unstable_getMaterialSymbolSourceAsync } from 'expo-symbols';
 import { useEffect, useState } from 'react';
-import { Image, Platform, Pressable, Text } from 'react-native';
+import { Image, Linking, Platform, Pressable, Text } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { emitAppEvent, onAppEvent } from '../src/common/app-events';
 import { ICONS, type IconName } from '../src/common/icons';
-import { kvGet } from '../src/common/kv';
+import { kvGet, kvRemove } from '../src/common/kv';
 import { resolveNostrLink } from '../src/common/nostr-link';
 import { hidesWallet } from '../src/common/platform';
 import type { ReactionAggregate } from '../src/common/reaction-interactions';
@@ -178,6 +178,8 @@ function useTabIcons(): Record<keyof TabParamList, NativeBottomTabIcon> | null {
   return icons;
 }
 
+const LAUNCH_URL_KEY: string = 'launch_url';
+
 /**
  * Links into the app.
  *
@@ -189,6 +191,17 @@ function useTabIcons(): Record<keyof TabParamList, NativeBottomTabIcon> | null {
  */
 const linking: LinkingOptions<RootStackParamList> = {
   prefixes: ['nox://', 'nox:', 'nostr:', 'web+nostr:', 'https://nox.garden'],
+  // A link left under `launch_url` opens once at the next launch, the way a
+  // tapped link would. It is how store screenshots are taken in the
+  // simulator, where opening a link from outside asks "Open in nox?" first
+  // and nothing can answer it. Only the app's own storage can hold it.
+  getInitialURL: async (): Promise<string | null> => {
+    const url = await Linking.getInitialURL();
+    if (url) return url;
+    const staged: string | null = kvGet(LAUNCH_URL_KEY);
+    if (staged) kvRemove(LAUNCH_URL_KEY);
+    return staged;
+  },
   getStateFromPath: (path: string) => {
     const target = resolveNostrLink(path);
     const home = { name: 'Tabs' as const };

@@ -42,6 +42,7 @@ import { quoteTags } from '../../src/common/quote';
 import { getSession } from '../../src/common/session';
 import type { NostrEvent } from '../../types/nostr';
 import type { RootStackParamList } from '../App';
+import { column } from '../lib/column';
 import {
   NotSignedInError,
   publishNote,
@@ -171,6 +172,7 @@ export default function Compose() {
     <View
       style={[
         styles.screen,
+        column,
         { paddingBottom: keyboard > 0 ? keyboard + 12 : 20 + insets.bottom },
       ]}
     >

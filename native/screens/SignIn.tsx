@@ -35,6 +35,7 @@ import {
   storeSessionPrivateKey,
 } from '../../src/common/session';
 import type { PubkeyHex } from '../../types/nostr';
+import { column } from '../lib/column';
 import { showTimeline } from '../lib/navigation';
 
 export default function SignIn({
@@ -131,7 +132,10 @@ export default function SignIn({
 
   if (signedInAs) {
     return (
-      <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+      <ScrollView
+        style={styles.screen}
+        contentContainerStyle={[styles.content, column]}
+      >
         <Text style={styles.title}>Signed in</Text>
         <Text style={styles.npub} selectable>
           {nip19.npubEncode(signedInAs)}
@@ -164,7 +168,10 @@ export default function SignIn({
   }
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+    <ScrollView
+      style={styles.screen}
+      contentContainerStyle={[styles.content, column]}
+    >
       <Text style={styles.title}>Sign in</Text>
 
       {viewingAs ? (

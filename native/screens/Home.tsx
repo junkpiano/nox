@@ -29,6 +29,7 @@ import {
 } from '../lib/home-timeline';
 import { useNewPosts } from '../lib/use-new-posts';
 import { mergeTimelinePosts, useOlderPosts } from '../lib/use-older-posts';
+import { column } from '../lib/column';
 
 /** The same key the web app stores the viewer's pubkey under. */
 const PUBKEY_KEY = 'nostr_pubkey';
@@ -47,7 +48,7 @@ function readStoredPubkey(): PubkeyHex | null {
  */
 function IdentityPrompt({ onChosen }: { onChosen: (key: PubkeyHex) => void }) {
   return (
-    <View style={styles.prompt}>
+    <View style={[styles.prompt, column]}>
       <Text style={styles.promptTitle}>Whose timeline?</Text>
       <Text style={styles.promptSub}>
         Home shows posts from people you follow. Sign in, or browse as a public

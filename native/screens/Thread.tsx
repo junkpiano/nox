@@ -60,6 +60,7 @@ import { PostRow } from '../components/PostList';
 import ReactionSummary from '../components/ReactionSummary';
 import ReportSheet from '../components/ReportSheet';
 import { customEmojiOf } from '../lib/avatar';
+import { column } from '../lib/column';
 import {
   decorateEvents,
   fetchProfilesForPubkeys,
@@ -527,6 +528,7 @@ export default function Thread({ route }: { route: ThreadRoute }) {
 
   return (
     <FlatList
+      contentContainerStyle={column}
       style={styles.screen}
       data={data.replies}
       keyExtractor={(post: TimelinePost) => post.key}

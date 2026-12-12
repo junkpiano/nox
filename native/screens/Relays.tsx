@@ -25,6 +25,7 @@ import {
   normalizeRelayUrl,
   setRelays,
 } from '../../src/features/relays/relays';
+import { column } from '../lib/column';
 
 export default function Relays() {
   const [relays, setLocalRelays] = useState<string[]>(getRelays);
@@ -87,8 +88,8 @@ export default function Relays() {
 
   return (
     <View style={styles.screen}>
-      <Text style={styles.intro}>Servers used to send and receive posts.</Text>
-      <View style={styles.adder}>
+      <Text style={[styles.intro, column]}>Servers used to send and receive posts.</Text>
+      <View style={[styles.adder, column]}>
         <TextInput
           value={draft}
           onChangeText={setDraft}
@@ -106,6 +107,7 @@ export default function Relays() {
       {error ? <Text style={styles.error}>{error}</Text> : null}
 
       <FlatList
+        contentContainerStyle={column}
         data={relays}
         keyExtractor={(url: string) => url}
         ItemSeparatorComponent={() => <View style={styles.sep} />}

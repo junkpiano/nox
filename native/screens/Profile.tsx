@@ -54,6 +54,7 @@ import {
 import ReportSheet from '../components/ReportSheet';
 import RichText from '../components/RichText';
 import ZapSheet from '../components/ZapSheet';
+import { column } from '../lib/column';
 import { decorateEvents, type TimelinePost } from '../lib/home-timeline';
 import {
   NotSignedInError,
@@ -705,6 +706,7 @@ export function ProfileView({ pubkey }: { pubkey: PubkeyHex }) {
   return (
     <View style={styles.screen}>
       <FlatList
+        contentContainerStyle={column}
         style={styles.screen}
         data={shown}
         keyExtractor={(post: TimelinePost) => post.key}

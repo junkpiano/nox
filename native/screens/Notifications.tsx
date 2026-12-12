@@ -38,6 +38,7 @@ import { getRelays } from '../../src/features/relays/relays';
 import type { PubkeyHex } from '../../types/nostr';
 import type { RootStackParamList } from '../App';
 import EmojiText from '../components/EmojiText';
+import { column } from '../lib/column';
 import { loadNotifications, type Notification } from '../lib/notifications';
 
 type Nav = NativeStackNavigationProp<RootStackParamList>;
@@ -211,7 +212,7 @@ export default function Notifications() {
   }
 
   const switcher = (
-    <View style={styles.switcher}>
+    <View style={[styles.switcher, column]}>
       {(['all', 'following'] as NotificationScope[]).map(
         (option: NotificationScope) => {
           const on: boolean = option === scope;
@@ -251,7 +252,7 @@ export default function Notifications() {
     <View style={styles.screen}>
       {switcher}
       {scoped.scope === 'following-unavailable' ? (
-        <Text style={styles.notice}>
+        <Text style={[styles.notice, column]}>
           Your follow list could not be read, so everything is shown.
         </Text>
       ) : null}
@@ -269,7 +270,10 @@ export default function Notifications() {
             <Text style={styles.empty}>{emptyText(scoped)}</Text>
           </View>
         }
-        contentContainerStyle={scoped.events.length === 0 && styles.grow}
+        contentContainerStyle={[
+          column,
+          scoped.events.length === 0 && styles.grow,
+        ]}
         refreshControl={
           <RefreshControl
             refreshing={refreshing}

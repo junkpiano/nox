@@ -7,11 +7,17 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
     "ios": {
-      "supportsTablet": false,
+      "supportsTablet": true,
       "bundleIdentifier": "garden.nox",
       "associatedDomains": ["applinks:nox.garden"],
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "UISupportedInterfaceOrientations~ipad": [
+          "UIInterfaceOrientationPortrait",
+          "UIInterfaceOrientationPortraitUpsideDown",
+          "UIInterfaceOrientationLandscapeLeft",
+          "UIInterfaceOrientationLandscapeRight"
+        ]
       }
     },
     "android": {
@@ -28,11 +34,23 @@
           "autoVerify": true,
           "data": [
             { "scheme": "https", "host": "nox.garden", "pathPrefix": "/npub1" },
-            { "scheme": "https", "host": "nox.garden", "pathPrefix": "/nprofile1" },
+            {
+              "scheme": "https",
+              "host": "nox.garden",
+              "pathPrefix": "/nprofile1"
+            },
             { "scheme": "https", "host": "nox.garden", "pathPrefix": "/note1" },
-            { "scheme": "https", "host": "nox.garden", "pathPrefix": "/nevent1" },
+            {
+              "scheme": "https",
+              "host": "nox.garden",
+              "pathPrefix": "/nevent1"
+            },
             { "scheme": "https", "host": "nox.garden", "pathPrefix": "/t/" },
-            { "scheme": "https", "host": "nox.garden", "pathPattern": "/.*@.*" },
+            {
+              "scheme": "https",
+              "host": "nox.garden",
+              "pathPattern": "/.*@.*"
+            },
             { "scheme": "https", "host": "nox.garden", "path": "/global" },
             { "scheme": "https", "host": "nox.garden", "path": "/" }
           ],
