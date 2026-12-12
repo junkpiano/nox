@@ -26,6 +26,10 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # The SDK pins these to one exact version; react-native refuses to start when react and its renderer differ.
+      - dependency-name: react
+      - dependency-name: react-dom
+      - dependency-name: react-native
 
   - package-ecosystem: cargo
     directory: /src-tauri
