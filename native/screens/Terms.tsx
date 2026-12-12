@@ -28,6 +28,7 @@ import {
   TERMS_URL,
   type TermsPoint,
 } from '../../src/common/terms';
+import { column } from '../lib/column';
 
 export default function Terms({ onAccept }: { onAccept: () => void }) {
   // The button sits above whatever the system draws at the bottom. A fixed
@@ -41,7 +42,7 @@ export default function Terms({ onAccept }: { onAccept: () => void }) {
 
   return (
     <View style={styles.screen}>
-      <ScrollView contentContainerStyle={styles.body}>
+      <ScrollView contentContainerStyle={[styles.body, column]}>
         <Text style={styles.title}>Before you start</Text>
         <Text style={styles.lede}>
           nox is a Nostr client. A few things are worth knowing first, because

@@ -39,6 +39,7 @@ import {
   loadWalletConnection,
   saveWalletConnection,
 } from '../../src/features/wallet/wallet-store';
+import { column } from '../lib/column';
 
 function describe(error: unknown): string {
   if (error instanceof NwcError) {
@@ -180,7 +181,10 @@ export default function Wallet() {
 
   if (!connection) {
     return (
-      <ScrollView style={styles.screen} contentContainerStyle={styles.body}>
+      <ScrollView
+        style={styles.screen}
+        contentContainerStyle={[styles.body, column]}
+      >
         <Text style={styles.heading}>Connect a wallet</Text>
         <Text style={styles.hint}>
           nox has no wallet of its own. To pay from yours, paste its Nostr
@@ -220,7 +224,10 @@ export default function Wallet() {
   }
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.body}>
+    <ScrollView
+      style={styles.screen}
+      contentContainerStyle={[styles.body, column]}
+    >
       <Text style={styles.heading}>{alias || 'Connected wallet'}</Text>
 
       <View style={styles.balanceCard}>

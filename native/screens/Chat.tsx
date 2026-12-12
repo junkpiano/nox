@@ -31,6 +31,7 @@ import { kvGet } from '../../src/common/kv';
 import type { StoredMessage } from '../../src/features/messages/messages-store';
 import type { PubkeyHex } from '../../types/nostr';
 import type { RootStackParamList } from '../App';
+import { column } from '../lib/column';
 import { readConversation, send } from '../lib/messages';
 import { useKeyboardHeight } from '../lib/use-keyboard-height';
 
@@ -128,7 +129,7 @@ export default function Chat({ route }: { route: ChatRoute }) {
         inverted
         data={ordered}
         keyExtractor={(message: StoredMessage) => message.id}
-        contentContainerStyle={styles.list}
+        contentContainerStyle={[styles.list, column]}
         renderItem={({ item }: { item: StoredMessage }) => {
           const mine = item.author === viewer;
           return (

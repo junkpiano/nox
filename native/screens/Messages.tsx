@@ -28,6 +28,7 @@ import { getSessionPrivateKey } from '../../src/common/session';
 import type { PubkeyHex } from '../../types/nostr';
 import type { RootStackParamList } from '../App';
 import EmojiText from '../components/EmojiText';
+import { column } from '../lib/column';
 import type { ConversationRow } from '../lib/messages';
 import { loadConversations, resolveRecipient } from '../lib/messages';
 import { useSessionVersion } from '../lib/use-session-version';
@@ -176,6 +177,7 @@ export default function Messages() {
         </View>
       ) : (
         <FlatList
+          contentContainerStyle={column}
           data={rows}
           keyExtractor={(row: ConversationRow) => row.peer}
           ItemSeparatorComponent={() => <View style={styles.sep} />}

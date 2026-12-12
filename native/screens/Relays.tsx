@@ -25,6 +25,7 @@ import {
   normalizeRelayUrl,
   setRelays,
 } from '../../src/features/relays/relays';
+import { column } from '../lib/column';
 
 export default function Relays() {
   const [relays, setLocalRelays] = useState<string[]>(getRelays);
@@ -106,6 +107,7 @@ export default function Relays() {
       {error ? <Text style={styles.error}>{error}</Text> : null}
 
       <FlatList
+        contentContainerStyle={column}
         data={relays}
         keyExtractor={(url: string) => url}
         ItemSeparatorComponent={() => <View style={styles.sep} />}

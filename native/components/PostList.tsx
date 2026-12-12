@@ -35,8 +35,8 @@ import {
   View,
 } from 'react-native';
 import { onAppEvent } from '../../src/common/app-events';
-import { getCachedDeletionStatus } from '../../src/common/deletion-gate';
 import { contentWarningSummary } from '../../src/common/content-warning';
+import { getCachedDeletionStatus } from '../../src/common/deletion-gate';
 import { isMuted, isMutedContent } from '../../src/common/mute-state';
 import { newPostsLabel } from '../../src/common/new-posts';
 import type { ReactionAggregate } from '../../src/common/reaction-interactions';
@@ -44,6 +44,7 @@ import type { UserStatus } from '../../src/features/profile/user-status';
 import type { PubkeyHex } from '../../types/nostr';
 import type { RootStackParamList } from '../App';
 import { customEmojiOf } from '../lib/avatar';
+import { column } from '../lib/column';
 import type { TimelinePost } from '../lib/home-timeline';
 import {
   NotSignedInError,
@@ -731,7 +732,7 @@ export default function PostList({
           )}
           // Room for the compose button to sit over, so the last card can be
           // scrolled out from under it rather than staying half-covered.
-          contentContainerStyle={styles.listContent}
+          contentContainerStyle={[styles.listContent, column]}
           // About a screen before the end, not at it, so the next page is
           // usually there before the last post is.
           {...olderPostsListProps(older)}

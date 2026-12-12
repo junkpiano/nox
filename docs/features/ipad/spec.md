@@ -32,7 +32,6 @@ iPad's orientation and window size.
   device and works in Split View and Slide Over. When its window is phone
   width (Slide Over, a third of the screen), it looks exactly like the phone
   app, because it is the same layout below 640pt.
-- **Hardware keyboard.** In Compose, ⌘↩ posts, the same as tapping Post.
 - **Pictures.** An image in a post is no wider than the column. The full-
   screen viewer fills the screen, as on the phone.
 - iPhones stay portrait only. Android is unchanged; a tablet gets the same
@@ -81,7 +80,6 @@ iPad, Compose (pushed):
 |                | text                                   |                |
 |                | [Add image]                            |                |
 |                +----------------------------------------+                |
-|                                    (⌘↩ posts, no visible hint)   IPAD-7 |
 +--------------------------------------------------------------------------+
 ```
 
@@ -118,8 +116,8 @@ unchanged (IPAD-5).
   View and Slide Over; in a window narrower than 640pt it is laid out exactly
   as on an iPhone. iPhones remain portrait only.
 - IPAD-6: An image or video in a post is never wider than the column.
-- IPAD-7: With a hardware keyboard, ⌘↩ in Compose posts the note when Post is
-  enabled, and does nothing when it is not.
+- ~~IPAD-7: With a hardware keyboard, ⌘↩ in Compose posts the note when Post
+  is enabled, and does nothing when it is not.~~ Moved to Not doing.
 - IPAD-8: The App Store build declares iPad support (`supportsTablet: true`)
   and ships iPad screenshots; the iPhone screens and behaviour are unchanged.
 
@@ -131,15 +129,16 @@ unchanged (IPAD-5).
 - A sidebar in place of the tab bar: four tabs fit a tab bar, and iPadOS's
   own tab bar is what other iPad apps use.
 - Mac Catalyst or "Designed for iPad" on the Mac: the Mac has the desktop app.
-- Keyboard shortcuts beyond ⌘↩ (j/k to move, r to reply): later, if asked.
+- Keyboard shortcuts, ⌘↩ to post included: React Native's text field does not
+  report modifier keys, so each needs a native module of its own. Later, as
+  its own change.
+- The column on sheets (who reacted, zap, report, emoji): a sheet on the iPad
+  is already narrow.
 - Pointer hover effects: the system's default highlight on buttons is enough.
 - Android tablet layouts beyond the column width.
 
-## Open
+## Decided
 
-- Column width: 640pt, or wider (720pt) for images? 640pt keeps lines near
-  phone length.
-- Should the iPad build go out with the next TestFlight, or only once someone
-  has used it on an iPad for a few days?
-- App Store: iPad screenshots (13-inch) are required once `supportsTablet` is
-  on. Who takes them, and on which device or simulator?
+- Column width: 640pt (2026-12-13).
+- Ships with the next TestFlight build (2026-12-13).
+- iPad screenshots for the App Store are taken in the simulator (2026-12-13).

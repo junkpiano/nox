@@ -40,6 +40,7 @@ import type { PubkeyHex } from '../../types/nostr';
 import type { RootStackParamList } from '../App';
 import EmojiPickerSheet from '../components/EmojiPickerSheet';
 import QuickReactionGlyph from '../components/QuickReactionGlyph';
+import { column } from '../lib/column';
 import { relayAuthAllowed, setRelayAuthAllowed } from '../platform/relay-auth';
 import SignIn from './SignIn';
 
@@ -312,7 +313,7 @@ export default function Settings() {
   }
 
   return (
-    <ScrollView style={styles.screen}>
+    <ScrollView style={styles.screen} contentContainerStyle={column}>
       <SignIn
         signedInAs={canSign ? viewing : null}
         viewingAs={canSign ? null : viewing}
