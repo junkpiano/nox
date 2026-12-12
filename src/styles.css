@@ -275,13 +275,12 @@ body.theme-nox textarea {
 }
 
 .nox-primary-button {
-  background: linear-gradient(135deg, #76dbff, #8da4ff 48%, #d18fff);
+  background: var(--nox-accent);
   color: #04111f;
 }
 
 .nox-primary-button:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 20px 40px rgba(114, 229, 255, 0.18);
+  background: #a3bbff;
 }
 
 .nox-secondary-button {
@@ -309,20 +308,13 @@ body.theme-nox textarea {
 }
 
 .nox-fab {
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: linear-gradient(
-    160deg,
-    rgba(13, 20, 40, 0.96),
-    rgba(38, 24, 70, 0.92)
-  );
-  color: #f5f8ff;
+  background: var(--nox-accent);
+  color: #04111f;
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(16px);
 }
 
 .nox-fab:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.46);
+  background: #a3bbff;
 }
 
 .nox-modal-card {
@@ -410,12 +402,6 @@ body:has(.nox-landing) {
 body:has(.nox-landing)
   :is(.nox-header, main > div > aside, #bottom-tabs, #nav-compose) {
   display: none;
-}
-
-/* A blur makes the panel the containing block of anything fixed inside it,
-   which would shut the page inside the panel. */
-body:has(.nox-landing) .nox-feed-panel {
-  backdrop-filter: none;
 }
 
 .nox-landing {
@@ -849,30 +835,22 @@ body.theme-nox .nox-landing-foot a:hover {
 
 .theme-nox .bg-indigo-100 {
   border-color: rgba(137, 168, 255, 0.28) !important;
-  background: linear-gradient(
-    135deg,
-    rgba(67, 82, 145, 0.9),
-    rgba(38, 50, 102, 0.9)
-  ) !important;
+  background: rgba(52, 66, 124, 0.9) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .theme-nox .bg-indigo-600 {
-  background: linear-gradient(135deg, #6fd7ff, #849dff 58%, #bf8cff) !important;
+  background: var(--nox-accent) !important;
   color: #08111d !important;
 }
 
 .theme-nox .bg-emerald-600 {
-  background: linear-gradient(135deg, #53d9b8, #7ff5c8) !important;
+  background: var(--nox-emerald) !important;
   color: #041710 !important;
 }
 
 .theme-nox .bg-slate-800 {
-  background: linear-gradient(
-    135deg,
-    rgba(23, 34, 64, 0.95),
-    rgba(10, 16, 31, 0.95)
-  ) !important;
+  background: rgba(23, 34, 64, 0.95) !important;
 }
 
 .theme-nox .hover\:bg-gray-50:hover,
@@ -892,11 +870,11 @@ body.theme-nox .nox-landing-foot a:hover {
 
 .theme-nox .hover\:bg-indigo-700:hover,
 .theme-nox .hover\:bg-indigo-800:hover {
-  background: linear-gradient(135deg, #8ce0ff, #9db1ff 52%, #cf9cff) !important;
+  background: #a3bbff !important;
 }
 
 .theme-nox .hover\:bg-emerald-700:hover {
-  background: linear-gradient(135deg, #68edc8, #92ffd8) !important;
+  background: #92f5d0 !important;
 }
 
 .theme-nox .hover\:bg-emerald-100:hover {
@@ -1114,7 +1092,7 @@ main {
   filter: none;
 }
 
-/* The primary button's gradient, as a mark on the edge the tab hangs from. */
+/* The primary button's colour, as a mark on the edge the tab hangs from. */
 .nox-tab.is-active::before {
   content: "";
   position: absolute;
@@ -1124,7 +1102,7 @@ main {
   height: 3px;
   transform: translateX(-50%);
   border-radius: 0 0 3px 3px;
-  background: linear-gradient(90deg, #76dbff, #8da4ff 48%, #d18fff);
+  background: var(--nox-accent);
 }
 
 /* Small screens ----------------------------------------------------------- */
