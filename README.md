@@ -1,6 +1,21 @@
 # nox
 
-A Nostr client with no server. One codebase ships three ways:
+A Nostr client that opens straight to the feed, with no server in between.
+For iPhone, Android, the web and the desktop.
+
+<img src="docs/images/iphone.png" width="300" alt="A profile in the nox iPhone app">
+
+- **Web:** https://nox.garden
+- **iPhone:** public beta on TestFlight, https://testflight.apple.com/join/9bxa72Jq
+- **Android and desktop:** build from source, below
+
+Read without an account, or sign in with your key to post, reply, react,
+send private messages and zap with your own Lightning wallet. nox talks to
+your relays directly; your key stays on your device.
+
+## Building
+
+One codebase ships three ways:
 
 | Target | Built from | Shell |
 |---|---|---|
