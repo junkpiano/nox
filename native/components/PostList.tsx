@@ -242,7 +242,31 @@ function PostRowBody({
  * each. An unchanged row now gets the same props, so a shallow comparison
  * skips it.
  */
-export const PostRow = memo(PostRowBody);
+export const PostRow = memo(
+  PostRowBody,
+  // A load swaps the whole array up to three times (cache, relays, names),
+  // so every row arrives as a new object; the same post with the same
+  // dressing keeps the drawing it has.
+  (
+    a: Parameters<typeof PostRowBody>[0],
+    b: Parameters<typeof PostRowBody>[0],
+  ) =>
+    (Object.keys({ ...a, ...b }) as (keyof typeof a)[]).every(
+      (k): boolean => k === 'post' || a[k] === b[k],
+    ) &&
+    (a.post === b.post || rowShape(a.post) === rowShape(b.post)),
+);
+
+/** What a row draws from. An event never changes under its id. */
+function rowShape(post: TimelinePost): string {
+  return JSON.stringify(post, (key: string, value: unknown): unknown =>
+    key === 'event'
+      ? (value as { id: string }).id
+      : value instanceof Map
+        ? [...value]
+        : value,
+  );
+}
 
 /**
  * Like, repost and reply, on the card.
@@ -685,11 +709,21 @@ export default function PostList({
     [focused, active],
   );
 
+  // The new posts go in at the top; the reader goes there with them. Once
+  // they are in, too: the list holds its place by the top visible row, and
+  // would otherwise keep the reader below what was just let in.
+  const toTop = useRef(false);
   const showNew = (): void => {
     onShowNew?.();
-    // The new posts go in at the top; the reader goes there with them.
+    toTop.current = true;
     list.current?.scrollToOffset({ offset: 0, animated: true });
   };
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs once the new posts are in
+  useEffect((): void => {
+    if (!toTop.current) return;
+    toTop.current = false;
+    list.current?.scrollToOffset({ offset: 0, animated: true });
+  }, [posts]);
 
   return (
     <View style={styles.screen}>
@@ -713,6 +747,13 @@ export default function PostList({
           ref={list}
           data={visible}
           keyExtractor={(p: TimelinePost) => p.key}
+          // Posts landing above the reader (a load's later stages, a
+          // refresh) push the list down, not the reader back. At the very
+          // top the newest stay in view.
+          maintainVisibleContentPosition={{
+            minIndexForVisible: 0,
+            autoscrollToTopThreshold: 10,
+          }}
           extraData={{ sessionVersion, statuses, own, reactions }}
           ListHeaderComponent={
             pendingCount > 0 ? (
