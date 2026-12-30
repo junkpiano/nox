@@ -3,13 +3,13 @@
 ## Purpose
 
 Nobody sees anything from the Nostr network before they have been told what
-nox is and agreed to the terms. The gate guards the network's content, not the
-app's own pages, so a first-time visitor can see what nox is before deciding
+Oboro is and agreed to the terms. The gate guards the network's content, not the
+app's own pages, so a first-time visitor can see what Oboro is before deciding
 to agree.
 
 ## Behaviour
 
-Pages that show only nox's own words are open before agreeing: the landing
+Pages that show only Oboro's own words are open before agreeing: the landing
 page (`/`, `/signin`), About (`/about`), Terms (`/terms`) and Privacy
 (`/privacy`). Nothing on them comes from a relay.
 

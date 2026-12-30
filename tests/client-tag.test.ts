@@ -1,5 +1,5 @@
 /**
- * The rule deciding which events say they came from nox, and how a client
+ * The rule deciding which events say they came from Oboro, and how a client
  * name is read back off someone else's event.
  *
  * Writing is an allow-list rather than a deny-list, because the events that
@@ -32,7 +32,7 @@ test('posts, reposts and reactions say where they came from', () => {
     const tagged = withClientTag(unsigned(kind));
     assert.deepEqual(
       clientTags(tagged),
-      [['client', 'nox']],
+      [['client', 'Oboro']],
       `kind ${kind} should carry the client tag`,
     );
   }
@@ -81,7 +81,7 @@ test('the tags already on the event survive, in order', () => {
   const tagged = withClientTag(reply);
 
   assert.deepEqual(tagged.tags.slice(0, 2), reply.tags);
-  assert.deepEqual(tagged.tags[2], ['client', 'nox']);
+  assert.deepEqual(tagged.tags[2], ['client', 'Oboro']);
 });
 
 test('the event the caller passed in is not mutated', () => {

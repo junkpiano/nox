@@ -5,6 +5,6 @@
   This names and marks the development one.
 -->
 <resources>
-    <string name="app_name">"nox dev"</string>
-    <string name="main_activity_title">"nox dev"</string>
+    <string name="app_name">"Oboro dev"</string>
+    <string name="main_activity_title">"Oboro dev"</string>
 </resources>

@@ -1,16 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <defs>
-    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#72e5ff"/>
-      <stop offset="1" stop-color="#b98cff"/>
-    </linearGradient>
-    <mask id="eclipse">
-      <rect width="1024" height="1024" fill="black"/>
-      <circle cx="512" cy="512" r="330" fill="white"/>
-      <circle cx="639" cy="422" r="300" fill="black"/>
+    <mask id="haze" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <rect width="1024" height="1024" fill="white"/>
+      <g fill="none" stroke="black">
+        <path stroke-width="30" d="M72 560C152 533 212 533 292 560C372 587 432 587 512 560C592 533 652 533 732 560C812 587 872 587 952 560"/>
+        <path stroke-width="42" d="M72 655C152 628 212 628 292 655C372 682 432 682 512 655C592 628 652 628 732 655C812 682 872 682 952 655"/>
+        <path stroke-width="56" d="M72 755C152 728 212 728 292 755C372 782 432 782 512 755C592 728 652 728 732 755C812 782 872 782 952 755"/>
+      </g>
     </mask>
   </defs>
-  <circle cx="512" cy="512" r="330" fill="url(#ring)" mask="url(#eclipse)"/>
+  <g transform="translate(512 512) scale(0.86) translate(-512 -512)">
+    <circle cx="512" cy="512" r="330" fill="#f2e6c4" mask="url(#haze)"/>
+  </g>
   <!-- A horizontal band across the lower third. The launcher masks the outer
        ~25% to a circle and the foreground is scaled down again, so an angled
        corner banner loses its text; a straight band through the centre

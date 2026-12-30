@@ -66,7 +66,7 @@ src/
 │
 ├── common/                  # Shared utilities
 │   ├── event-render.ts      # Event card HTML generation
-│   ├── client-tag.ts        # NIP-89 client tag: writes "nox", reads others'
+│   ├── client-tag.ts        # NIP-89 client tag: writes "Oboro", reads others'
 │   ├── media-type.ts        # Image vs video, and the video poster frame
 │   ├── timeline-status.ts   # Batched NIP-38 statuses for a whole timeline
 │   ├── events-queries.ts    # Follow list, event fetch, delete checks

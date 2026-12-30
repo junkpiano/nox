@@ -86,7 +86,7 @@ jobs:
           echo "### macOS build" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
           echo "\`$(basename "$DMG")\` — $(du -h "$DMG" | cut -f1), $(lipo -archs src-tauri/target/universal-apple-darwin/release/nox)" >> "$GITHUB_STEP_SUMMARY"
-          APP=src-tauri/target/universal-apple-darwin/release/bundle/macos/nox.app
+          APP=src-tauri/target/universal-apple-darwin/release/bundle/macos/Oboro.app
           {
             echo ""
             echo "Signature: $(codesign -dv "$APP" 2>&1 | grep -E '^Authority=' | head -1 || echo none)"

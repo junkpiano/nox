@@ -74,7 +74,7 @@ export default function Relays() {
     // back but typing it again.
     Alert.alert(
       `Remove ${relayUrl}?`,
-      'nox stops sending to it and reading from it.',
+      'Oboro stops sending to it and reading from it.',
       [
         { text: 'Cancel', style: 'cancel' },
         {

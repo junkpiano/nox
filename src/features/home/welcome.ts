@@ -53,18 +53,27 @@ export async function showInputForm(
   options.output.innerHTML = `
       <section class="nox-landing" aria-labelledby="landing-title">
         <div class="nox-landing-brand">
-          <p class="nox-landing-mark" aria-hidden="true">n<span class="nox-landing-moon"></span>x</p>
+          <p class="nox-landing-mark" role="img" aria-label="Oboro">
+            <svg class="nox-landing-moon" viewBox="182 182 660 660" aria-hidden="true">
+              <circle cx="512" cy="512" r="330" fill="#f2e6c4"/>
+              <g class="nox-landing-haze" fill="none">
+                <path stroke-width="30" d="M-368 560C-288 533 -228 533 -148 560C-68 587 -8 587 72 560C152 533 212 533 292 560C372 587 432 587 512 560C592 533 652 533 732 560C812 587 872 587 952 560"/>
+                <path stroke-width="42" d="M-368 655C-288 628 -228 628 -148 655C-68 682 -8 682 72 655C152 628 212 628 292 655C372 682 432 682 512 655C592 628 652 628 732 655C812 682 872 682 952 655"/>
+                <path stroke-width="56" d="M-368 755C-288 728 -228 728 -148 755C-68 782 -8 782 72 755C152 728 212 728 292 755C372 782 432 782 512 755C592 728 652 728 732 755C812 782 872 782 952 755"/>
+              </g>
+            </svg><span aria-hidden="true">boro</span>
+          </p>
         </div>
 
         <div class="nox-landing-body">
           <h1 id="landing-title" class="nox-landing-title">Start reading in one tap.</h1>
-          <p class="nox-landing-lede">nox opens Nostr, the open social network. No account, no email.</p>
+          <p class="nox-landing-lede">Oboro opens Nostr, the open social network. No account, no email.</p>
 
           <button id="welcome-global" class="nox-primary-button nox-landing-cta">Start reading</button>
           <p class="nox-auth-note nox-landing-source">
-            nox has no server that stores your data. Link previews pass through a proxy.
+            Oboro has no server that stores your data. Link previews pass through a proxy.
             Both are open source:
-            <a href="https://github.com/junkpiano/nox" target="_blank" rel="noopener noreferrer">nox</a>,
+            <a href="https://github.com/junkpiano/nox" target="_blank" rel="noopener noreferrer">Oboro</a>,
             <a href="https://github.com/junkpiano/nostr-proxy" target="_blank" rel="noopener noreferrer">proxy</a>.
           </p>
 
@@ -92,7 +101,7 @@ export async function showInputForm(
             <details class="nox-reveal">
               <summary class="nox-reveal-summary">I use a signer app</summary>
               <div class="nox-reveal-body space-y-2">
-                <p class="nox-auth-note">Your key stays in the signer (Amber, nsec.app and others). nox asks it to sign.</p>
+                <p class="nox-auth-note">Your key stays in the signer (Amber, nsec.app and others). Oboro asks it to sign.</p>
                 <label for="bunker-input" class="sr-only">Signer address</label>
                 <div class="flex flex-col sm:flex-row gap-2">
                   <input id="bunker-input" type="text" autocomplete="off" spellcheck="false" placeholder="bunker://… or name@domain"
@@ -124,7 +133,7 @@ export async function showInputForm(
           </div>
         </div>
 
-        <nav class="nox-landing-foot" aria-label="About nox">
+        <nav class="nox-landing-foot" aria-label="About Oboro">
           <a href="/about">About</a>
           <a href="/terms">Terms</a>
           <a href="/privacy">Privacy</a>

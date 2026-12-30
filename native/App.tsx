@@ -517,7 +517,7 @@ export default function App() {
           <Stack.Screen
             name="About"
             component={About}
-            options={{ title: 'About nox' }}
+            options={{ title: 'About Oboro' }}
           />
           {/* Not registered at all on iOS. A route that exists but is not
               linked to is still a route, and this one must not be reachable

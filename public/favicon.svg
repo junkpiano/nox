@@ -1,8 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <rect width="1024" height="1024" fill="#0b1220"/>
-  <defs><mask id="m"><rect width="1024" height="1024" fill="#fff"/><circle cx="604" cy="430" r="262" fill="#000"/></mask></defs>
-  <circle cx="500" cy="512" r="300" fill="#89a8ff" mask="url(#m)"/>
-  <path d="M600 700 C600 640 598 600 590 560" fill="none" stroke="#73f0c1" stroke-width="22" stroke-linecap="round"/>
-  <path d="M592 590 C540 590 512 556 506 506 C556 508 590 540 592 590 Z" fill="#73f0c1"/>
-  <path d="M596 560 C600 506 640 474 694 474 C694 530 654 560 596 560 Z" fill="#73f0c1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#141a33"/>
+  <circle cx="512" cy="512" r="330" fill="#f2e6c4"/>
+  <g fill="none" stroke="#141a33">
+    <path stroke-width="30" d="M72 560C152 533 212 533 292 560C372 587 432 587 512 560C592 533 652 533 732 560C812 587 872 587 952 560"/>
+    <path stroke-width="42" d="M72 655C152 628 212 628 292 655C372 682 432 682 512 655C592 628 652 628 732 655C812 682 872 682 952 655"/>
+    <path stroke-width="56" d="M72 755C152 728 212 728 292 755C372 782 432 782 512 755C592 728 652 728 732 755C812 782 872 782 952 755"/>
+  </g>
 </svg>

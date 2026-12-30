@@ -45,7 +45,7 @@ export default function Terms({ onAccept }: { onAccept: () => void }) {
       <ScrollView contentContainerStyle={[styles.body, column]}>
         <Text style={styles.title}>Before you start</Text>
         <Text style={styles.lede}>
-          nox is a Nostr client. A few things are worth knowing first, because
+          Oboro is a Nostr client. A few things are worth knowing first, because
           none of them can be undone afterwards.
         </Text>
 

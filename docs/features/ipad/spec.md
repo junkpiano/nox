@@ -2,7 +2,7 @@
 
 ## Purpose
 
-nox on an iPad today is the iPhone app blown up: `supportsTablet` is off, so
+Oboro on an iPad today is the iPhone app blown up: `supportsTablet` is off, so
 iPadOS runs it in a phone-sized window scaled to fill the screen, in portrait
 only. Text is large and soft, a keyboard cover forces you to turn the iPad,
 and Split View is not offered. This makes the same app a real iPad app,
@@ -10,7 +10,7 @@ without turning it into a different one.
 
 ## Behaviour
 
-nox stays one column: a timeline is read top to bottom, one post after
+Oboro stays one column: a timeline is read top to bottom, one post after
 another, on an iPad as on a phone. What changes is that the column has a
 readable width, the system chrome is the iPad's own, and the app follows the
 iPad's orientation and window size.
@@ -95,7 +95,7 @@ iPad, who reacted (a sheet on the phone):
 +--------------------------------------------------------------------------+
 ```
 
-iPad, nox in Slide Over or a narrow Split View window: the phone layout,
+iPad, Oboro in Slide Over or a narrow Split View window: the phone layout,
 unchanged (IPAD-5).
 
 ## Acceptance
@@ -124,7 +124,7 @@ unchanged (IPAD-5).
 ## Not doing
 
 - Two or more columns: a list beside a detail, a deck of timelines, a
-  sidebar of tabs. nox is one fast column (product direction); a wide screen
+  sidebar of tabs. Oboro is one fast column (product direction); a wide screen
   gets a comfortable column, not more of them.
 - A sidebar in place of the tab bar: four tabs fit a tab bar, and iPadOS's
   own tab bar is what other iPad apps use.

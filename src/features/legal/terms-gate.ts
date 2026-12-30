@@ -82,7 +82,7 @@ export function showTermsGate(): Promise<void> {
         <div class="min-h-0 flex-1 overflow-y-auto pr-1">
           <h1 class="mb-2 text-2xl font-bold text-gray-900">Before you start</h1>
           <p class="mb-6 text-sm leading-relaxed text-gray-700">
-            nox is a Nostr client. A few things are worth knowing first,
+            Oboro is a Nostr client. A few things are worth knowing first,
             because none of them can be undone afterwards.
           </p>
           ${points}
