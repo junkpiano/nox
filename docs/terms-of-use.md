@@ -1,17 +1,17 @@
-# Terms of Use for nox
+# Terms of Use for Oboro
 
 Last updated: 15 October 2026
 
-By using nox you agree to these terms. If you do not, do not use the app.
+By using Oboro you agree to these terms. If you do not, do not use the app.
 
-## What nox is
+## What Oboro is
 
-nox is a client for the Nostr protocol. It is a tool for reading from and
+Oboro is a client for the Nostr protocol. It is a tool for reading from and
 writing to relays that you choose. It is not a service, and there is no account
 to hold: the developer operates no server, stores none of your data, and cannot
 see, moderate, or remove anything you or anyone else publishes.
 
-nox is provided free of charge, as is, with no warranty of any kind. The
+Oboro is provided free of charge, as is, with no warranty of any kind. The
 developer is not liable for any loss arising from its use.
 
 ## Your key is your identity
@@ -34,12 +34,12 @@ for what you send.
 
 ## Content and conduct
 
-Content in nox comes from the Nostr network and is published by other people.
+Content in Oboro comes from the Nostr network and is published by other people.
 It is not created, endorsed, reviewed or moderated by the developer, and it may
 be inaccurate, offensive, or unlawful.
 
 **There is zero tolerance for objectionable content and abusive behaviour.**
-You agree not to use nox to publish content that is unlawful, that harasses,
+You agree not to use Oboro to publish content that is unlawful, that harasses,
 threatens or defames another person, that sexualises minors, that incites
 violence or hatred, or that infringes someone else's rights.
 
@@ -49,7 +49,7 @@ other people, and cannot reliably be unpublished.
 
 ## Reporting and blocking
 
-nox provides the tools a decentralised network allows:
+Oboro provides the tools a decentralised network allows:
 
 - **Mute** an account, from its profile or from any of its posts, to stop seeing
   its posts, replies and notifications. Muted accounts are listed in Settings
@@ -58,7 +58,7 @@ nox provides the tools a decentralised network allows:
   relays for relay operators and moderators to act on.
 
 Reports are reviewed by the operators of the relays involved, not by the
-developer of nox, who has no ability to remove content from a network they do
+developer of Oboro, who has no ability to remove content from a network they do
 not run. **Where the developer is notified of objectionable content and does
 have the ability to act, they will do so within 24 hours** — including removing
 a relay from the app's defaults, and if necessary blocking the account within
@@ -70,12 +70,12 @@ appropriate authorities.
 ## Age
 
 You must be at least 18, and old enough to enter a binding agreement where
-you live. nox carries unmoderated content from strangers, some of it for
+you live. Oboro carries unmoderated content from strangers, some of it for
 adults only, and is not suitable for children or teenagers.
 
 ## Termination
 
-You may stop using nox at any time by uninstalling it. These terms cease to
+You may stop using Oboro at any time by uninstalling it. These terms cease to
 apply when you do.
 
 ## Changes

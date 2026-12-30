@@ -61,7 +61,7 @@ export function showKeyBackupNotice(force: boolean = false): void {
       <div class="nox-modal-card w-full max-w-md rounded-lg p-5 shadow-xl">
         <h2 class="mb-3 text-lg font-semibold">Back up your key</h2>
         <p class="mb-3 text-sm">
-          Your key is stored encrypted on this device. If you uninstall nox,
+          Your key is stored encrypted on this device. If you uninstall Oboro,
           reset the device, or lose it, the key is gone and your account cannot
           be recovered. Save it somewhere safe now.
         </p>

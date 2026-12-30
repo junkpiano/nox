@@ -431,33 +431,27 @@ body:has(.nox-landing)
   user-select: none;
 }
 
-/* The o of nox is the moon, waxing once as the page opens. A disc of the
-   page's own colour slides off it, so the moon needs no image. */
+/* The O of Oboro is the moon from the app icon. Its haze is drawn in the
+   page's own colour and drifts across once as the page opens. The paths run
+   one wave (440 units) further left than the icon's, so the drift never
+   uncovers the moon. */
 .nox-landing-moon {
-  position: relative;
   display: inline-block;
-  width: 0.5em;
-  height: 0.5em;
-  margin: 0 0.04em;
+  width: 0.72em;
+  height: 0.72em;
+  margin-right: 0.02em;
+  vertical-align: baseline;
   overflow: hidden;
-  border-radius: 50%;
-  background: radial-gradient(circle at 38% 36%, #fff6dc, #f4c56b 78%);
-  box-shadow: 0 0 0.35em rgba(244, 197, 107, 0.35);
 }
 
-.nox-landing-moon::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--nox-bg-0);
-  transform: translateX(62%);
-  animation: nox-moon-wax 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+.nox-landing-haze {
+  stroke: var(--nox-bg-0);
+  animation: nox-haze-drift 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-@keyframes nox-moon-wax {
+@keyframes nox-haze-drift {
   from {
-    transform: translateX(28%);
+    transform: translateX(440px);
   }
 }
 
@@ -545,7 +539,7 @@ body.theme-nox .nox-landing-foot a:hover {
   }
 
   .nox-landing-mark {
-    font-size: clamp(10rem, 22vw, 20rem);
+    font-size: clamp(8rem, 13.5vw, 13rem);
   }
 
   .nox-landing-foot {
@@ -555,7 +549,7 @@ body.theme-nox .nox-landing-foot a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nox-landing-moon::after {
+  .nox-landing-haze {
     animation: none;
   }
 }

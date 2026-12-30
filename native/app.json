@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "nox",
+    "name": "Oboro",
     "slug": "nox",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -22,7 +22,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#0b1220",
+        "backgroundColor": "#141a33",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
@@ -69,7 +69,7 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "nox opens your photos so you can attach one to a post.",
+          "photosPermission": "Oboro opens your photos so you can attach one to a post.",
           "cameraPermission": false,
           "microphonePermission": false
         }

@@ -1,5 +1,5 @@
 /**
- * About nox: what it is, what it honours, where to say thanks.
+ * About Oboro: what it is, what it honours, where to say thanks.
  *
  * The list of NIPs comes from the shared module the web's About page reads,
  * so the two never disagree about what the app does.
@@ -50,11 +50,11 @@ export default function About() {
         { paddingBottom: 24 + insets.bottom },
       ]}
     >
-      <Text style={styles.heading}>How nox works</Text>
+      <Text style={styles.heading}>How Oboro works</Text>
       <Text style={styles.body}>
-        nox talks to your relays directly. There is no server in the middle, no
-        account, and your key stays on this phone. What you see comes from the
-        relays you chose, judged by rules you can read in the code.
+        Oboro talks to your relays directly. There is no server in the middle,
+        no account, and your key stays on this phone. What you see comes from
+        the relays you chose, judged by rules you can read in the code.
       </Text>
 
       <Text style={styles.heading}>Supported NIPs</Text>
@@ -80,7 +80,7 @@ export default function About() {
 
       <Text style={styles.heading}>Privacy and terms</Text>
       <Text style={styles.body}>
-        Content comes from the Nostr network and is not moderated by nox. Mute
+        Content comes from the Nostr network and is not moderated by Oboro. Mute
         and report are on every post and profile.
       </Text>
       <View style={styles.links}>
@@ -102,7 +102,7 @@ export default function About() {
 
       <Text style={styles.heading}>Say thanks</Text>
       <Text style={styles.body}>
-        If nox is useful to you, a zap to the address below goes to its
+        If Oboro is useful to you, a zap to the address below goes to its
         development.
       </Text>
       <Pressable onPress={copyAddress} style={styles.address}>

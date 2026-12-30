@@ -1,6 +1,6 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "nox",
+  "productName": "Oboro",
   "version": "1.0.0",
   "identifier": "garden.nox.client",
   "build": {
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "nox",
+        "title": "Oboro",
         "width": 1100,
         "height": 800,
         "resizable": true,
@@ -48,6 +48,11 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
+    "windows": {
+      "wix": {
+        "upgradeCode": "b41d74c8-a465-5c0f-93d2-c8af5315e88b"
+      }
+    },
     "android": {
       "debugApplicationIdSuffix": ".debug"
     },

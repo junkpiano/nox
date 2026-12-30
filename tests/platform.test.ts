@@ -4,7 +4,7 @@
  * Layout does not need this - it branches on viewport width, so a phone
  * browser gets the phone treatment without anyone asking what it is running
  * on. This exists for one thing: the App Store treats a wallet as a wallet,
- * and the rule is about the store rather than the device. Someone using nox in
+ * and the rule is about the store rather than the device. Someone using Oboro in
  * Safari on an iPhone is not going through App Review and keeps the feature.
  */
 

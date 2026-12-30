@@ -2,7 +2,7 @@
  * NIP-89: saying which client an event came from.
  *
  * Only where a person will see it. A post, a repost and a reaction are read by
- * others, and "via nox" is information there. A mute list or a relay list is
+ * others, and "via Oboro" is information there. A mute list or a relay list is
  * settings - nobody renders those, so a client name on them is a fact about the
  * author that buys nothing.
  *
@@ -14,12 +14,12 @@
  * thought to list; an allow-list protects them by default.
  *
  * The short form of the tag, not the handler reference NIP-89 also allows. That
- * form points at a kind 31990 published by the client's own identity, and nox
- * has no identity of its own to publish one from. Clients render "via nox" from
+ * form points at a kind 31990 published by the client's own identity, and Oboro
+ * has no identity of its own to publish one from. Clients render "via Oboro" from
  * this either way.
  */
 
-const CLIENT_NAME: string = 'nox';
+const CLIENT_NAME: string = 'Oboro';
 
 /** Kinds a person actually reads. */
 const TAGGED_KINDS: ReadonlySet<number> = new Set([

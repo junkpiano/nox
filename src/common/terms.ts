@@ -53,7 +53,7 @@ export const TERMS_SUMMARY: ReadonlyArray<TermsPoint> = [
   {
     heading: 'This is a client, not a service',
     body:
-      'nox reads from and writes to relays that you choose. There is no ' +
+      'Oboro reads from and writes to relays that you choose. There is no ' +
       'account and no server here: the developer stores none of your data ' +
       'and cannot see, moderate or remove anything anyone publishes.',
   },
@@ -75,7 +75,7 @@ export const TERMS_SUMMARY: ReadonlyArray<TermsPoint> = [
   {
     heading: 'No warranty, and no liability',
     body:
-      'nox is free and provided as is. The developer is not liable for any ' +
+      'Oboro is free and provided as is. The developer is not liable for any ' +
       'loss arising from its use, including funds sent over Lightning, ' +
       'which cannot be reversed.',
   },
@@ -93,7 +93,7 @@ export function hasAcceptedTerms(): boolean {
 }
 
 /**
- * True for the pages that carry only nox's own words, which a visitor can read
+ * True for the pages that carry only Oboro's own words, which a visitor can read
  * before agreeing. `/` and `/signin` count only signed out: signed in, both
  * go on to Home, which is the network's content.
  */

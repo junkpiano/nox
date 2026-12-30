@@ -187,7 +187,7 @@ export default function Wallet() {
       >
         <Text style={styles.heading}>Connect a wallet</Text>
         <Text style={styles.hint}>
-          nox has no wallet of its own. To pay from yours, paste its Nostr
+          Oboro has no wallet of its own. To pay from yours, paste its Nostr
           Wallet Connect string. Your funds stay there, and you can disconnect
           here or revoke it in your wallet at any time.
         </Text>

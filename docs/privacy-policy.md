@@ -1,15 +1,15 @@
-# Privacy Policy for nox
+# Privacy Policy for Oboro
 
 Last updated: 26 November 2026
 
-nox is a client for the Nostr network. It has no backend of its own and no user
+Oboro is a client for the Nostr network. It has no backend of its own and no user
 accounts. This policy describes what the app does with your information, which
 is mostly: leaves it on your device, and sends what you ask it to send to the
 relays you choose.
 
 ## What we collect
 
-**Nothing.** The developer of nox operates no server that receives your data,
+**Nothing.** The developer of Oboro operates no server that receives your data,
 runs no analytics, and has no way to identify you or see what you do in the
 app. There is no sign-up, no telemetry, and no crash reporting.
 
@@ -34,7 +34,7 @@ Uninstalling the app, or clearing site data in a browser, removes all of it.
 ### Relays you choose
 
 Posting, reading, following, reacting and messaging all work by talking to
-Nostr relays. **Relays are independent servers, not operated by nox.** When the
+Nostr relays. **Relays are independent servers, not operated by Oboro.** When the
 app connects to one it necessarily reveals your IP address and what you ask
 for, and anything you publish becomes public on that relay.
 
@@ -43,7 +43,7 @@ You control which relays the app uses, in Relay settings. The defaults are
 
 Nostr is a public network. **Posts, reactions, follows and profile information
 are public by design** and can be read, copied and stored by anyone, including
-people not using nox. Deleting a post asks relays to remove it; not all of them
+people not using Oboro. Deleting a post asks relays to remove it; not all of them
 will.
 
 Private messages are end-to-end encrypted, and relays cannot read them or see
@@ -69,7 +69,7 @@ picture.
 
 ## Children
 
-nox is for people aged 18 and over, and is not directed at children. Nostr is
+Oboro is for people aged 18 and over, and is not directed at children. Nostr is
 a public network carrying unmoderated content from strangers.
 
 ## Content from other people

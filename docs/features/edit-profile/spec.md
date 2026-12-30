@@ -3,7 +3,7 @@
 ## Purpose
 
 The web app lets you change your name, picture and the rest of your kind 0
-profile; the phone app cannot. Someone who uses nox only on a phone has no way
+profile; the phone app cannot. Someone who uses Oboro only on a phone has no way
 to fix their own profile.
 
 ## Behaviour
@@ -28,7 +28,7 @@ to fix their own profile.
 
 - PROFILE-EDIT-1: Editing starts from the newest kind 0 any of your relays
   holds, read from every relay rather than the first to answer.
-- PROFILE-EDIT-2: Fields nox does not edit (`lud06`, `bot`, anything unknown)
+- PROFILE-EDIT-2: Fields Oboro does not edit (`lud06`, `bot`, anything unknown)
   and the event's tags (custom emoji, NIP-39 identities, ...) are published
   unchanged.
 - PROFILE-EDIT-3: An edited field is trimmed; an emptied field is removed from

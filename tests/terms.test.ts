@@ -104,7 +104,7 @@ test('terms: the version looks like the date on the document', () => {
   assert.match(TERMS_VERSION, /^\d{4}-\d{2}-\d{2}$/);
 });
 
-test("TERMS-GATE-1: nox's own pages are open before agreeing", () => {
+test("TERMS-GATE-1: Oboro's own pages are open before agreeing", () => {
   for (const path of ['/', '', '/signin', '/about', '/terms', '/privacy']) {
     assert.equal(isOpenBeforeTerms(path, false), true, path);
   }

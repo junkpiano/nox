@@ -44,7 +44,7 @@ interface WalletPageOptions {
 const CUSTODY_HELP: string = `
   <h3 class="mb-3 text-lg font-semibold">About wallet connections</h3>
   <p class="mb-2 text-sm">
-    nox has no server and no account. Connecting a wallet does not move your
+    Oboro has no server and no account. Connecting a wallet does not move your
     money, and the developer never holds, sees, or can spend your funds.
   </p>
   <p class="mb-2 text-sm">
@@ -98,7 +98,7 @@ function renderDisconnected(output: HTMLElement): void {
         <span class="font-semibold">Connect a wallet</span>
         ${HELP_BUTTON}
       </div>
-      <p class="nox-panel-copy">nox has no wallet of its own. To pay from yours, paste its Nostr Wallet Connect string.</p>
+      <p class="nox-panel-copy">Oboro has no wallet of its own. To pay from yours, paste its Nostr Wallet Connect string.</p>
 
       <textarea
         id="nwc-uri"

@@ -70,7 +70,7 @@ function Elsewhere() {
       ? []
       : ([{ label: '⚡ Lightning wallet', to: 'Wallet' }] as const)),
     { label: '📡 Relays', to: 'Relays' },
-    { label: 'ℹ️ About nox', to: 'About' },
+    { label: 'ℹ️ About Oboro', to: 'About' },
   ];
 
   return (

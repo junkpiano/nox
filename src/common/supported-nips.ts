@@ -1,5 +1,5 @@
 /**
- * What nox says about itself.
+ * What Oboro says about itself.
  *
  * The web's About page and the phone's read from here, so the list of NIPs
  * the app honours is written once and is the same on every screen it is

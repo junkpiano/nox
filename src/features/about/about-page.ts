@@ -1,5 +1,5 @@
 /**
- * Where donations for nox go.
+ * Where donations for Oboro go.
  *
  * Served from our own domain rather than the wallet provider's, so the wallet
  * behind it can be swapped without reprinting the address everywhere it has
@@ -65,7 +65,7 @@ export function loadAboutPage(options: AboutPageOptions): void {
   const postsHeader: HTMLElement | null =
     document.getElementById('posts-header');
   if (postsHeader) {
-    postsHeader.textContent = 'About nox';
+    postsHeader.textContent = 'About Oboro';
     postsHeader.style.display = '';
   }
 
@@ -88,9 +88,9 @@ export function loadAboutPage(options: AboutPageOptions): void {
   options.output.innerHTML = `
     <article class="space-y-6 text-sm text-gray-700 leading-relaxed">
       <section class="bg-white border border-gray-200 rounded-lg p-5">
-        <h3 class="text-lg font-bold text-gray-900 mb-2">How nox works</h3>
+        <h3 class="text-lg font-bold text-gray-900 mb-2">How Oboro works</h3>
         <p>
-          nox talks to your relays directly. There is no server in the middle and
+          Oboro talks to your relays directly. There is no server in the middle and
           no account, and your key stays on your device. What you see comes from
           the relays you chose.
         </p>
@@ -106,7 +106,7 @@ export function loadAboutPage(options: AboutPageOptions): void {
 	      <section class="bg-white border border-gray-200 rounded-lg p-5">
 	        <h3 class="text-base font-bold text-gray-900 mb-2">Privacy and Terms</h3>
 	        <p class="mb-3">
-	          nox has no server and no account. Your key stays on your device, and the
+	          Oboro has no server and no account. Your key stays on your device, and the
 	          developer never receives your data.
 	        </p>
 	        <ul class="space-y-2 list-disc list-inside">
@@ -114,16 +114,16 @@ export function loadAboutPage(options: AboutPageOptions): void {
 	          <li><a href="/terms" class="text-blue-600 underline">Terms of Use</a></li>
 	        </ul>
 	        <p class="mt-3 text-xs text-gray-600">
-	          Content comes from the Nostr network and is not moderated by nox. Mute and
+	          Content comes from the Nostr network and is not moderated by Oboro. Mute and
 	          report controls are available on every post and profile.
 	        </p>
 	      </section>
 	
 	      <section class="bg-white border border-gray-200 rounded-lg p-5">
-	        <h3 class="text-base font-bold text-gray-900 mb-2">Share to nox</h3>
+	        <h3 class="text-base font-bold text-gray-900 mb-2">Share to Oboro</h3>
 	        <p>Drag this to your bookmarks bar. On any page, click it to start a post with the page's title and link.</p>
 	        <p class="mt-3">
-	          <a id="share-bookmarklet" class="nox-bookmarklet" href="${escapeHtml(bookmarklet)}" title="Drag me to your bookmarks bar">Share to nox</a>
+	          <a id="share-bookmarklet" class="nox-bookmarklet" href="${escapeHtml(bookmarklet)}" title="Drag me to your bookmarks bar">Share to Oboro</a>
 	        </p>
 	        <p class="mt-3 text-xs text-gray-600">
 	          For extensions and apps: <code class="font-mono">${escapeHtml(shareBase)}?content=&lt;URL-encoded text&gt;</code>
@@ -133,7 +133,7 @@ export function loadAboutPage(options: AboutPageOptions): void {
 	      <section class="bg-emerald-50 border border-emerald-200 rounded-lg p-5">
 	        <h3 class="text-base font-bold text-emerald-900 mb-2">Donate / Zap</h3>
 	        <p>
-	          If you find nox useful, you can support development via Lightning Address:
+	          If you find Oboro useful, you can support development via Lightning Address:
 	        </p>
 	        <div class="mt-3 flex items-center gap-2 flex-wrap">
 	          <code class="px-2 py-1 bg-white border border-emerald-200 rounded font-mono text-emerald-900 text-xs">
