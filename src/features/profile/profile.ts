@@ -13,6 +13,7 @@ import { loadableOnThisPage } from '../../common/avatar-dom.js';
 import {
   type ContentHtmlOptions,
   renderContentHtml,
+  renderEmojiHtml,
 } from '../../common/content-html.js';
 import { getProfile } from '../../common/db/index.js';
 import { escapeHtml } from '../../common/escape-html.js';
@@ -357,16 +358,22 @@ export function renderProfile(
     if (!element) {
       return;
     }
-    element.textContent = status.text;
+    // Set before the line is filled: the owner's editor reads these rather
+    // than the drawn line, where a custom emoji is a picture, not its name.
+    element.dataset.statusText = status.text;
+    element.dataset.statusEmoji = JSON.stringify(status.emoji ?? []);
     element.dataset.empty = 'false';
+    const html: string = renderEmojiHtml(status.text, status.emoji ?? []);
     if (status.url) {
       const link: HTMLAnchorElement = document.createElement('a');
       link.href = status.url;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.className = 'underline';
-      link.textContent = status.text;
+      link.innerHTML = html;
       element.replaceChildren(link);
+    } else {
+      element.innerHTML = html;
     }
     element.classList.remove('hidden');
   })();

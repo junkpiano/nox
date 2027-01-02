@@ -1,5 +1,7 @@
 import { canWrite } from '../../src/common/signer';
 import ComposeButton from '../components/ComposeButton';
+import EmojiText from '../components/EmojiText';
+import { customEmojiOf } from '../lib/avatar';
 import type { TimelineFilter } from '../lib/home-timeline';
 import { guardWrite, signInPrompt } from '../lib/read-only';
 /**
@@ -452,12 +454,12 @@ function Header({ profile }: { profile: ProfileData }) {
               if (status.url) void Linking.openURL(status.url);
             }}
           >
-            <Text
+            <EmojiText
+              text={status.text}
+              emoji={customEmojiOf(status.emoji ?? [])}
               style={[styles.status, status.url ? styles.link : null]}
               numberOfLines={2}
-            >
-              {status.text}
-            </Text>
+            />
           </Pressable>
         ) : null}
 

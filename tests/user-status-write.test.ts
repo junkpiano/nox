@@ -104,3 +104,22 @@ test('the event carries no signature yet', () => {
   assert.equal('sig' in event, false);
   assert.equal(event.pubkey, PUBKEY);
 });
+
+test('custom emoji still in the text are published with it', () => {
+  const pic: string = 'https://cdn.example/blob.png';
+  const event = buildUserStatusEvent({
+    pubkeyHex: PUBKEY,
+    text: 'coffee :blob:',
+    expiresInSeconds: null,
+    now: NOW,
+    emoji: [
+      ['emoji', 'blob', pic],
+      // Removed from the text while editing: not republished unseen.
+      ['emoji', 'gone', pic],
+    ],
+  });
+  assert.deepEqual(
+    event.tags.filter((tag: string[]): boolean => tag[0] === 'emoji'),
+    [['emoji', 'blob', pic]],
+  );
+});

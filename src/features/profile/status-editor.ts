@@ -11,6 +11,7 @@
  */
 
 import type { NostrEvent, PubkeyHex } from '../../../types/nostr';
+import { renderEmojiHtml } from '../../common/content-html.js';
 import { getStoredPubkey } from './profile.js';
 import { signUserStatusEvent } from './user-status.js';
 
@@ -35,6 +36,27 @@ const EXPIRY_CHOICES: ReadonlyArray<{
   { label: '1 day', seconds: 86_400 },
   { label: 'No limit', seconds: null },
 ];
+
+/**
+ * The emoji tags the profile put on the line with the status.
+ *
+ * Read from the line's data rather than what it shows: drawn, a custom emoji
+ * is a picture, and its name is not in the text at all.
+ */
+function lineEmoji(line: HTMLElement): string[][] {
+  try {
+    const parsed: unknown = JSON.parse(line.dataset.statusEmoji ?? '[]');
+    return Array.isArray(parsed)
+      ? parsed.filter(
+          (tag: unknown): tag is string[] =>
+            Array.isArray(tag) &&
+            tag.every((part: unknown): boolean => typeof part === 'string'),
+        )
+      : [];
+  } catch {
+    return [];
+  }
+}
 
 function editorMarkup(current: string): string {
   const choices: string = EXPIRY_CHOICES.map(
@@ -117,9 +139,8 @@ export function setupStatusEditor(
    */
   const decorate = (): void => {
     const existing: HTMLElement | null = line.querySelector('.nox-status-text');
-    const text: string = (
-      existing ? existing.textContent : line.textContent
-    )?.trim();
+    // The status as written, `:shortcode:` and all, as the profile stored it.
+    const text: string = (line.dataset.statusText ?? '').trim();
     const isEmpty: boolean = !text;
 
     line.dataset.empty = isEmpty ? 'true' : 'false';
@@ -139,7 +160,11 @@ export function setupStatusEditor(
     // as a control - which is exactly how it reads on everyone else's profile.
     const label: HTMLSpanElement = document.createElement('span');
     label.className = 'nox-status-text';
-    label.textContent = isEmpty ? 'Set a status' : text;
+    if (isEmpty) {
+      label.textContent = 'Set a status';
+    } else {
+      label.innerHTML = renderEmojiHtml(text, lineEmoji(line));
+    }
 
     const pencil: HTMLSpanElement = document.createElement('span');
     pencil.className = 'nox-status-pencil';
@@ -169,7 +194,7 @@ export function setupStatusEditor(
     const current: string =
       line.dataset.empty === 'true'
         ? ''
-        : (line.querySelector('.nox-status-text')?.textContent ?? '').trim();
+        : (line.dataset.statusText ?? '').trim();
     panel.innerHTML = editorMarkup(current);
     panel.classList.remove('hidden');
     line.classList.add('hidden');
@@ -199,6 +224,8 @@ export function setupStatusEditor(
           pubkeyHex: pubkey,
           text,
           expiresInSeconds: seconds,
+          // Only those still in the text are kept; see `emojiTagsFor`.
+          emoji: lineEmoji(line),
         });
         await options.publishEvent(event, options.getRelays());
         close();
