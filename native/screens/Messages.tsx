@@ -201,9 +201,12 @@ export default function Messages() {
                   />
                   <Text style={styles.meta}>{timeAgo(item.createdAt)}</Text>
                 </View>
-                <Text style={styles.preview} numberOfLines={2}>
-                  {item.preview}
-                </Text>
+                <EmojiText
+                  text={item.preview}
+                  emoji={item.previewEmoji}
+                  style={styles.preview}
+                  numberOfLines={2}
+                />
               </View>
             </Pressable>
           )}

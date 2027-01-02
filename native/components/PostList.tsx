@@ -198,9 +198,12 @@ function PostRowBody({
           </Text>
         ) : null}
         {status ? (
-          <Text style={styles.status} numberOfLines={1}>
-            {status.text}
-          </Text>
+          <EmojiText
+            text={status.text}
+            emoji={customEmojiOf(status.emoji ?? [])}
+            style={styles.status}
+            numberOfLines={1}
+          />
         ) : null}
         {post.warning.hasWarning && !revealed ? (
           <Pressable

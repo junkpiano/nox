@@ -1,4 +1,5 @@
 import { setAvatar } from '../../common/avatar-dom.js';
+import { displayNameHtml, renderEmojiHtml } from '../../common/content-html.js';
 import { publishEventToRelays } from '../../common/publish-event.js';
 import { isReadOnlySession } from '../../common/session.js';
 /**
@@ -11,7 +12,6 @@ import { isReadOnlySession } from '../../common/session.js';
 import { nip19 } from 'nostr-tools';
 import type { NostrProfile, Npub, PubkeyHex } from '../../../types/nostr';
 import type { SetActiveNavFn } from '../../common/types.js';
-import { getDisplayName } from '../../utils/utils.js';
 import {
   fetchDmRelayList,
   fetchNip65ReadRelays,
@@ -163,6 +163,7 @@ async function resolvePeerProfile(
   }
 }
 
+/** The peer's name as HTML, with the custom emoji their profile gives it. */
 async function resolvePeerName(
   peer: PubkeyHex,
   options: MessagesPageOptions,
@@ -172,7 +173,7 @@ async function resolvePeerName(
     return null;
   }
   try {
-    return getDisplayName(nip19.npubEncode(peer) as Npub, profile);
+    return displayNameHtml(nip19.npubEncode(peer) as Npub, profile);
   } catch {
     return null;
   }
@@ -256,7 +257,7 @@ function renderConversationList(
     name.textContent = shortPeer(conversation.peer);
     void resolvePeerName(conversation.peer, options).then((resolved): void => {
       if (resolved) {
-        name.textContent = resolved;
+        name.innerHTML = resolved;
       }
     });
 
@@ -266,8 +267,11 @@ function renderConversationList(
 
     const preview: HTMLDivElement = document.createElement('div');
     preview.className = 'mt-1 truncate text-sm opacity-80';
-    // Assigned as text: message content is untrusted input.
-    preview.textContent = conversation.lastMessage.content;
+    // Escaped: message content is untrusted input. Its custom emoji drawn.
+    preview.innerHTML = renderEmojiHtml(
+      conversation.lastMessage.content,
+      conversation.lastMessage.emoji ?? [],
+    );
 
     head.append(name, time);
     body.append(head, preview);
@@ -389,7 +393,7 @@ function renderThread(
     // Same reason as the list: the key is a placeholder until the name lands.
     void resolvePeerName(peer, options).then((resolved): void => {
       if (resolved) {
-        peerEl.textContent = resolved;
+        peerEl.innerHTML = resolved;
       }
     });
   }
@@ -429,7 +433,8 @@ function renderThread(
       bubble.className = mine
         ? 'ml-auto max-w-[80%] rounded-lg px-3 py-2 text-sm bg-indigo-600/40'
         : 'max-w-[80%] rounded-lg px-3 py-2 text-sm bg-white/10';
-      bubble.textContent = message.content;
+      // Escaped: untrusted input. Its custom emoji drawn as pictures.
+      bubble.innerHTML = renderEmojiHtml(message.content, message.emoji ?? []);
 
       const stamp: HTMLDivElement = document.createElement('div');
       stamp.className = 'mt-1 text-[10px] opacity-60';

@@ -38,3 +38,25 @@ export function readEmojiTags(
   }
   return emoji;
 }
+
+/**
+ * The `emoji` tags among `tags` whose `:shortcode:` appears in `text`.
+ *
+ * What is saved or kept with a piece of text carries only the pictures it
+ * uses: one the author removed from the text while editing goes with it,
+ * rather than being republished unseen.
+ */
+export function emojiTagsFor(text: string, tags: string[][]): string[][] {
+  const used: Set<string> = new Set(
+    Array.from(text.matchAll(SHORTCODE_IN_TEXT), (match): string =>
+      (match[1] ?? '').toLowerCase(),
+    ),
+  );
+  return tags.filter(
+    (tag: string[]): boolean =>
+      tag[0] === 'emoji' &&
+      typeof tag[1] === 'string' &&
+      typeof tag[2] === 'string' &&
+      used.has(tag[1].toLowerCase()),
+  );
+}

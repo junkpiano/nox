@@ -1,5 +1,6 @@
 import type { NostrEvent, PubkeyHex } from '../../types/nostr';
 import { withClientTag } from './client-tag.js';
+import { renderEmojiHtml } from './content-html.js';
 import { withContentTags } from './content-segments.js';
 import { contentWarningTags } from './content-warning.js';
 import { storeEvent } from './db/index.js';
@@ -113,8 +114,11 @@ export function setupComposeOverlay(options: ComposeOverlayOptions): void {
       // The words being quoted, on one line; the card under the post is the
       // full rendering, this only says which post it will be.
       const words: string = (event?.content ?? '').replace(/\s+/g, ' ').trim();
-      quoteText.textContent =
-        words.length > 140 ? `${words.slice(0, 140)}…` : words;
+      // Escaped, with the quoted post's custom emoji drawn.
+      quoteText.innerHTML = renderEmojiHtml(
+        words.length > 140 ? `${words.slice(0, 140)}…` : words,
+        event?.tags ?? [],
+      );
     }
   };
   document

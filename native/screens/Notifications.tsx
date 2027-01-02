@@ -61,6 +61,11 @@ function summarise(item: Notification): string {
   const body = item.content.trim();
   if (body === '+' || body === '') return 'liked your post';
   if (body === '-') return 'disliked your post';
+  // A custom emoji is one `:shortcode:`, drawn whole; cutting it would not be.
+  const shortcode: string | undefined = /^:([a-z0-9_-]+):$/i.exec(body)?.[1];
+  if (shortcode && item.contentEmoji.has(shortcode.toLowerCase())) {
+    return `reacted ${body}`;
+  }
   return `reacted ${Array.from(body).slice(0, MAX_REACTION_GLYPHS).join('')}`;
 }
 
@@ -314,13 +319,20 @@ export default function Notifications() {
                   emoji={item.emoji}
                   style={styles.name}
                 />
-                <Text style={styles.verb}> {summarise(item)}</Text>
+                <EmojiText
+                  text={` ${summarise(item)}`}
+                  emoji={item.contentEmoji}
+                  style={styles.verb}
+                />
               </Text>
               {(item.kind === 'reply' || item.kind === 'mention') &&
               item.content ? (
-                <Text style={styles.body} numberOfLines={3}>
-                  {item.content}
-                </Text>
+                <EmojiText
+                  text={item.content}
+                  emoji={item.contentEmoji}
+                  style={styles.body}
+                  numberOfLines={3}
+                />
               ) : null}
             </View>
           </Pressable>

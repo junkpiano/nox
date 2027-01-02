@@ -143,3 +143,58 @@ test('line breaks and control characters are flattened, not obeyed', () => {
   const tabbed = statusEvent({ content: ['in', 'a', 'meeting'].join('\t') });
   assert.equal(parseUserStatus(tabbed, NOW)?.text, 'in a meeting');
 });
+
+const PIC: string = 'https://cdn.example/blob.png';
+
+test('custom emoji in a status keep their pictures', () => {
+  // NIP-30 on a NIP-38 event: `:blob:` in the content, its picture in a tag.
+  const status = parseUserStatus(
+    statusEvent({
+      content: 'coffee :blob:',
+      tags: [
+        ['d', 'general'],
+        ['emoji', 'blob', PIC],
+      ],
+    }),
+    NOW,
+  );
+  assert.deepEqual(status?.emoji, [['emoji', 'blob', PIC]]);
+});
+
+test('only the emoji the line uses are kept', () => {
+  const status = parseUserStatus(
+    statusEvent({
+      content: 'coffee :Blob:',
+      tags: [
+        ['d', 'general'],
+        ['emoji', 'blob', PIC],
+        ['emoji', 'unused', PIC],
+      ],
+    }),
+    NOW,
+  );
+  // Shortcodes match regardless of case, as the renderers match them.
+  assert.deepEqual(status?.emoji, [['emoji', 'blob', PIC]]);
+});
+
+test('a status without custom emoji has no emoji field', () => {
+  const status = parseUserStatus(statusEvent({}), NOW);
+  assert.equal(status && 'emoji' in status, false);
+});
+
+test('the length cut does not split a custom emoji', () => {
+  const head: string = 'x'.repeat(135);
+  const status = parseUserStatus(
+    statusEvent({
+      content: `${head} :blob:`,
+      tags: [
+        ['d', 'general'],
+        ['emoji', 'blob', PIC],
+      ],
+    }),
+    NOW,
+  );
+  assert.equal(status?.text, head);
+  // The picture goes with the shortcode it belonged to.
+  assert.equal(status && 'emoji' in status, false);
+});

@@ -84,6 +84,10 @@ export function fetchUserSearchHits(
               event.content,
             );
             if (!profile) return;
+            // The pictures for `:shortcode:` in the name, as profile-fetch keeps them.
+            profile.emojiTags = event.tags.filter(
+              (tag: string[]): boolean => tag[0] === 'emoji',
+            );
             byPubkey.set(pubkey, {
               pubkey,
               npub: nip19.npubEncode(pubkey),

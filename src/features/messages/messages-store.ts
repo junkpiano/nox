@@ -14,6 +14,7 @@
 
 import type { PubkeyHex } from '../../../types/nostr';
 import { emitAppEvent } from '../../common/app-events.js';
+import { emojiTagsFor } from '../../common/custom-emoji.js';
 import { getMetadata, setMetadata } from '../../common/db/index.js';
 import { decryptJson, destroyCacheKey, encryptJson } from './message-crypto.js';
 import type { ChatRumor } from './nip17.js';
@@ -30,6 +31,8 @@ export interface StoredMessage {
   author: PubkeyHex;
   content: string;
   createdAt: number;
+  /** NIP-30 `emoji` tags for the shortcodes in `content`, when there are any. */
+  emoji?: string[][];
 }
 
 export interface Conversation {
@@ -214,13 +217,18 @@ export function addMessages(
       changed = true;
     }
 
-    messages.set(rumor.id, {
+    const stored: StoredMessage = {
       id: rumor.id,
       peer,
       author: rumor.pubkey,
       content: rumor.content,
       createdAt: rumor.created_at,
-    });
+    };
+    const emoji: string[][] = emojiTagsFor(rumor.content, rumor.tags);
+    if (emoji.length > 0) {
+      stored.emoji = emoji;
+    }
+    messages.set(rumor.id, stored);
     changed = true;
   }
 

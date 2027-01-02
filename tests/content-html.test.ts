@@ -9,8 +9,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { nip19 } from 'nostr-tools';
+import type { Npub } from '../types/nostr';
 
 import {
+  displayNameHtml,
   renderContentHtml,
   renderEmojiHtml,
 } from '../src/common/content-html.js';
@@ -111,4 +113,18 @@ test('a number is a hashtag only when the post tags it as one', () => {
       '<a href="/t/733" class="hashtag-link">#733</a>',
     ),
   );
+});
+
+test("a name is drawn with its profile's custom emoji, and escaped", () => {
+  const html: string = displayNameHtml(NPUB as Npub, {
+    display_name: '<b>yu</b> :blob:',
+    emojiTags: [['emoji', 'blob', 'https://cdn.example/blob.png']],
+  });
+  assert.ok(html.includes('&lt;b&gt;yu&lt;/b&gt;'), html);
+  assert.ok(html.includes('src="https://cdn.example/blob.png"'), html);
+  assert.ok(!html.includes(':blob:</'), html);
+});
+
+test('a name without a profile is the shortened key, as text', () => {
+  assert.ok(!displayNameHtml(NPUB as Npub, null).includes('<img'));
 });

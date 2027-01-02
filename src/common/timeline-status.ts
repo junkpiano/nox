@@ -15,6 +15,7 @@ import {
   fetchUserStatuses,
   type UserStatus,
 } from '../features/profile/user-status.js';
+import { renderEmojiHtml } from './content-html.js';
 
 /** Marks a card as already asked about, whatever the answer was. */
 const RESOLVED: string = 'statusResolved';
@@ -74,7 +75,8 @@ export async function applyStatusesToTimeline(
     if (!element) {
       continue;
     }
-    element.textContent = status.text;
+    // Escaped, with the author's custom emoji drawn as pictures.
+    element.innerHTML = renderEmojiHtml(status.text, status.emoji ?? []);
     element.classList.remove('hidden');
   }
 }

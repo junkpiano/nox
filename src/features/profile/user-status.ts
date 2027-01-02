@@ -16,6 +16,7 @@ import { signWithSession } from '../../common/signer.js';
  */
 
 import type { NostrEvent, PubkeyHex } from '../../../types/nostr';
+import { emojiTagsFor, SHORTCODE_IN_TEXT } from '../../common/custom-emoji.js';
 import {
   NoRelayAnsweredError,
   queryRelaysDetailed,
@@ -51,8 +52,14 @@ export function buildUserStatusEvent(params: {
   text: string;
   expiresInSeconds: number | null;
   now: number;
+  /** NIP-30 `emoji` tags to keep: those whose shortcode is still in the text. */
+  emoji?: string[][];
 }): Omit<NostrEvent, 'id' | 'sig'> {
-  const tags: string[][] = [['d', GENERAL]];
+  const emoji: string[][] = params.emoji ?? [];
+  // Held to the same shape this client imposes on everyone else's status.
+  // Publishing something Oboro would refuse to display would be strange.
+  const content: string = clip(flatten(params.text), emoji);
+  const tags: string[][] = [['d', GENERAL], ...emojiTagsFor(content, emoji)];
   if (params.expiresInSeconds !== null) {
     // Absolute, because a reader compares it against its own clock and has no
     // way to know when a duration started.
@@ -64,9 +71,7 @@ export function buildUserStatusEvent(params: {
     pubkey: params.pubkeyHex,
     created_at: params.now,
     tags,
-    // Held to the same shape this client imposes on everyone else's status.
-    // Publishing something nox would refuse to display would be strange.
-    content: flatten(params.text).slice(0, MAX_TEXT_LENGTH),
+    content,
   };
 }
 
@@ -80,6 +85,40 @@ export interface UserStatus {
    * keeps statuses around needs this, or it would keep them past that.
    */
   until: number;
+  /**
+   * The NIP-30 `emoji` tags for the shortcodes in `text`, as the author
+   * wrote them. Absent when there are none. Each renderer reads them with its
+   * own image rule, as it does a post's.
+   */
+  emoji?: string[][];
+}
+
+/**
+ * Cuts a status to one line's worth, without cutting a custom emoji in half.
+ *
+ * Half a `:shortcode:` is neither the picture nor a word, so a cut that would
+ * land inside one that has a picture falls before it instead.
+ */
+function clip(text: string, emoji: string[][]): string {
+  if (text.length <= MAX_TEXT_LENGTH) {
+    return text;
+  }
+  const pictured: Set<string> = new Set(
+    emoji
+      .filter((tag: string[]): boolean => tag[0] === 'emoji')
+      .map((tag: string[]): string => (tag[1] ?? '').toLowerCase()),
+  );
+  let end: number = MAX_TEXT_LENGTH;
+  for (const match of text.matchAll(SHORTCODE_IN_TEXT)) {
+    const start: number = match.index ?? 0;
+    if (start >= end) break;
+    const spansCut: boolean = start + match[0].length > end;
+    if (spansCut && pictured.has((match[1] ?? '').toLowerCase())) {
+      end = start;
+      break;
+    }
+  }
+  return text.slice(0, end).trimEnd();
 }
 
 function firstTagValue(event: NostrEvent, name: string): string | null {
@@ -157,12 +196,17 @@ export function parseUserStatus(
 
   // Clearing a status is publishing an empty one, so this is how a status
   // normally ends rather than a malformed event.
-  const text: string = flatten(event.content).slice(0, MAX_TEXT_LENGTH);
+  const text: string = clip(flatten(event.content), event.tags);
   if (!text) {
     return null;
   }
 
-  return { text, url: readLink(event), until };
+  const status: UserStatus = { text, url: readLink(event), until };
+  const emoji: string[][] = emojiTagsFor(text, event.tags);
+  if (emoji.length > 0) {
+    status.emoji = emoji;
+  }
+  return status;
 }
 
 /**
@@ -305,12 +349,14 @@ export async function signUserStatusEvent(params: {
   pubkeyHex: PubkeyHex;
   text: string;
   expiresInSeconds: number | null;
+  emoji?: string[][];
 }): Promise<NostrEvent> {
   const unsignedEvent: Omit<NostrEvent, 'id' | 'sig'> = buildUserStatusEvent({
     pubkeyHex: params.pubkeyHex,
     text: params.text,
     expiresInSeconds: params.expiresInSeconds,
     now: Math.floor(Date.now() / 1000),
+    emoji: params.emoji ?? [],
   });
 
   return signWithSession(unsignedEvent);
