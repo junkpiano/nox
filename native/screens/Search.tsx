@@ -45,8 +45,9 @@ import {
 } from '../../src/features/search/user-ranking';
 import type { PubkeyHex } from '../../types/nostr';
 import type { RootStackParamList } from '../App';
+import EmojiText from '../components/EmojiText';
 import PostList from '../components/PostList';
-import { pictureUrl } from '../lib/avatar';
+import { customEmojiOf, pictureUrl } from '../lib/avatar';
 import { column } from '../lib/column';
 import { searchPosts, type TimelinePost } from '../lib/home-timeline';
 import { searchUsers } from '../lib/user-search';
@@ -286,17 +287,23 @@ export default function Search() {
                   <View style={[styles.avatar, styles.avatarBlank]} />
                 )}
                 <View style={styles.rowBody}>
-                  <Text style={styles.name} numberOfLines={1}>
-                    {name}
-                  </Text>
+                  <EmojiText
+                    text={name}
+                    emoji={customEmojiOf(item.profile.emojiTags ?? [])}
+                    style={styles.name}
+                    numberOfLines={1}
+                  />
                   <Text style={styles.nip05} numberOfLines={1}>
                     {nip05 ||
                       `${nip19.npubEncode(item.pubkey).slice(0, 20)}...`}
                   </Text>
                   {about ? (
-                    <Text style={styles.about} numberOfLines={2}>
-                      {about}
-                    </Text>
+                    <EmojiText
+                      text={about}
+                      emoji={customEmojiOf(item.profile.emojiTags ?? [])}
+                      style={styles.about}
+                      numberOfLines={2}
+                    />
                   ) : null}
                 </View>
               </Pressable>

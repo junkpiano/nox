@@ -32,6 +32,8 @@ export interface Notification {
   createdAt: number;
   /** For a reaction, the symbol used; otherwise the text. */
   content: string;
+  /** NIP-30: the pictures for the shortcodes in `content`. */
+  contentEmoji: EmojiMap;
   /** The event of yours this concerns, when the tags name one. */
   targetId: string | null;
   name: string;
@@ -99,6 +101,7 @@ export async function loadNotifications(
         createdAt: event.created_at,
         // A repost's content is the reposted event as JSON, not words.
         content: unwrapRepost(event).event?.content ?? '',
+        contentEmoji: customEmojiOf(unwrapRepost(event).event?.tags ?? []),
         targetId: notificationTarget(event),
         name: str(meta?.name) || `${event.pubkey.slice(0, 8)}...`,
         emoji: meta?.emoji ?? EMPTY_EMOJI,

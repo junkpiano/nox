@@ -4,7 +4,7 @@ import {
   parseContentSegments,
   partitionContent,
 } from '../src/common/content-segments.js';
-import { readEmojiTags } from '../src/common/custom-emoji.js';
+import { emojiTagsFor, readEmojiTags } from '../src/common/custom-emoji.js';
 
 const PIC = 'https://cdn.example/nox.png';
 
@@ -94,4 +94,15 @@ test('partition: emoji stay in the prose, next to the words', () => {
   );
   assert.equal(segments[0]?.kind, 'emoji');
   assert.equal(media.length, 1);
+});
+
+test('only the emoji tags a text uses are kept, whatever the case', () => {
+  assert.deepEqual(
+    emojiTagsFor('hello :Blob: world', [
+      ['emoji', 'blob', PIC],
+      ['emoji', 'other', PIC],
+      ['p', 'blob'],
+    ]),
+    [['emoji', 'blob', PIC]],
+  );
 });

@@ -24,6 +24,7 @@ import { setCapped } from './capped-map.js';
 import { readClientName, withClientTag } from './client-tag.js';
 import { quotePost } from './compose.js';
 import {
+  displayNameHtml,
   normalizeHttpUrl,
   type RenderedContent,
   renderContentHtml,
@@ -804,7 +805,7 @@ async function loadReactionDetails(
         const name: string = getDisplayName(npub, shown);
         setAvatar(img, pubkey, shown);
         img.alt = name;
-        nameEl.textContent = name;
+        nameEl.innerHTML = displayNameHtml(npub, shown);
       };
       paint(null);
       draw.set(pubkey, paint);
@@ -927,7 +928,7 @@ function renderReplyBadge(
             parentAuthorPubkey,
             profile,
           );
-          nameEl.textContent = `@${getDisplayName(parentNpub as Npub, renderProfile)}`;
+          nameEl.innerHTML = `@${displayNameHtml(parentNpub as Npub, renderProfile)}`;
         }
       },
     );
@@ -989,14 +990,14 @@ function renderRepostedOriginal(
     void fetchProfile(context.by, getRelays())
       .then((found: NostrProfile | null): void => {
         if (!found) return;
-        const name: string = getDisplayName(
+        const name: string = displayNameHtml(
           nip19.npubEncode(context.by),
           found,
         );
         for (const label of output.querySelectorAll<HTMLElement>(
           `.event-container[data-reposted-by="${context.by}"] .nox-reposted-by-name`,
         )) {
-          label.textContent = name;
+          label.innerHTML = name;
         }
       })
       .catch((): void => {});
@@ -1011,7 +1012,7 @@ function renderRepostedOriginal(
         `.event-container[data-event-id="${original.id}"][data-reposted-by]`,
       )) {
         const name: HTMLElement | null = card.querySelector('.event-username');
-        if (name) name.textContent = getDisplayName(npub, found);
+        if (name) name.innerHTML = displayNameHtml(npub, found);
         const img: HTMLImageElement | null =
           card.querySelector('img.event-avatar');
         if (img) setAvatar(img, author, found);
@@ -1082,7 +1083,7 @@ export function renderEvent(
     : null;
   const avatar: string = getAvatarURL(pubkey, renderProfile);
   const name: string = getDisplayName(npub, renderProfile);
-  const safeName: string = escapeHtml(name);
+  const safeName: string = displayNameHtml(npub, renderProfile);
   const safeNpub: string = escapeHtml(npub);
   const createdAt: string = new Date(event.created_at * 1000).toLocaleString();
   const timeLabel: string = formatEventTimeLabel(event.created_at);
@@ -1301,7 +1302,7 @@ export function renderEvent(
   const repostedByHtml: string = reposted
     ? (() => {
         const byNpub: Npub = nip19.npubEncode(reposted.by);
-        const byName: string = getDisplayName(
+        const byNameHtml: string = displayNameHtml(
           byNpub,
           getAuthoritativeProfile(reposted.by, null),
         );
@@ -1309,7 +1310,7 @@ export function renderEvent(
         // the post's own words start, quiet beside the post they introduce.
         return `<a href="/${escapeHtml(byNpub)}" class="nox-reposted-by flex items-center gap-4 mb-1 text-xs font-semibold text-gray-500">
           <span class="flex w-12 flex-none justify-end" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h10l-2-2m2 2l-2 2" /><path stroke-linecap="round" stroke-linejoin="round" d="M17 17H7l2 2m-2-2l2-2" /></svg></span>
-          <span class="min-w-0 truncate"><span class="nox-reposted-by-name">${escapeHtml(byName)}</span> reposted</span></a>`;
+          <span class="min-w-0 truncate"><span class="nox-reposted-by-name">${byNameHtml}</span> reposted</span></a>`;
       })()
     : '';
 
@@ -1402,6 +1403,7 @@ export function renderEvent(
           // the thread, which an id and a pubkey cannot tell it.
           event,
           eventAuthor: name,
+          eventAuthorEmoji: renderProfile?.emojiTags ?? [],
           eventContent: contentSource,
         },
       });
@@ -1781,8 +1783,8 @@ export async function showVerifiedNip05(
   slot.textContent = '';
   const address: string | null = await verifiedNip05(pubkey, profile?.nip05);
   if (!address) return;
-  const name: string =
-    card.querySelector('.event-username')?.textContent?.trim() ?? '';
+  // The name as text: drawn, a custom emoji in it is a picture.
+  const name: string = getDisplayName(nip19.npubEncode(pubkey), profile);
   slot.textContent = address === name ? '' : address;
 }
 
@@ -1944,11 +1946,11 @@ async function enrichMentionDisplayNames(
       profiles[index] ?? null,
     );
     if (!renderProfile) return;
-    const label = `@${getDisplayName(nip19.npubEncode(mentionedPubkey), renderProfile)}`;
+    const label = `@${displayNameHtml(nip19.npubEncode(mentionedPubkey), renderProfile)}`;
     for (const anchor of eventContainer.querySelectorAll<HTMLAnchorElement>(
       `a.mention-link[data-mention-npub="${mentionedRef}"], a.mention-link[data-mention-nprofile="${mentionedRef}"]`,
     )) {
-      if (anchor.textContent !== label) anchor.textContent = label;
+      if (anchor.innerHTML !== label) anchor.innerHTML = label;
     }
   });
 }
@@ -2132,7 +2134,7 @@ async function renderReferencedEventCards(
                     <div class="flex items-start gap-2">
                         ${referencedAvatarHtml}
                         <div class="min-w-0">
-                            <div class="text-xs text-gray-700 font-semibold mb-1 truncate">${safeReferencedName}</div>
+                            <div class="text-xs text-gray-700 font-semibold mb-1 truncate">${displayNameHtml(referencedNpub, renderProfile)}</div>
                             ${referencedPreviewHtml}
                         </div>
                     </div>

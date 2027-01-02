@@ -25,6 +25,7 @@ import {
 import { resolveRecipient } from '../../src/features/messages/resolve-recipient';
 import { getRelays } from '../../src/features/relays/relays';
 import type { PubkeyHex } from '../../types/nostr';
+import { customEmojiOf } from './avatar';
 import { fetchProfilesForPubkeys } from './home-timeline';
 
 export interface ConversationRow {
@@ -34,6 +35,8 @@ export interface ConversationRow {
   emoji: EmojiMap;
   picture: string | null;
   preview: string;
+  /** NIP-30: the pictures for the shortcodes in `preview`. */
+  previewEmoji: EmojiMap;
   createdAt: number;
   messageCount: number;
 }
@@ -65,6 +68,7 @@ export async function loadConversations(): Promise<ConversationRow[]> {
       emoji: meta?.emoji ?? new Map(),
       picture: meta?.picture ?? null,
       preview: conversation.lastMessage.content,
+      previewEmoji: customEmojiOf(conversation.lastMessage.emoji ?? []),
       createdAt: conversation.lastMessage.createdAt,
       messageCount: conversation.messageCount,
     };

@@ -207,3 +207,21 @@ test('clearing forgets every message, in memory and on disk', async () => {
   assert.equal(await getMetadata(CACHE_KEY), null);
   assert.equal(await getMetadata('dm_cache_key_v1'), null);
 });
+
+test('a message keeps the pictures for the custom emoji it uses', () => {
+  store.clearMessages();
+  const pic: string = 'https://cdn.example/blob.png';
+  const withEmoji: ChatRumor = {
+    ...rumor('e1', BOB, 'hi :blob:', 100, ME),
+    tags: [
+      ['p', ME],
+      ['emoji', 'blob', pic],
+      ['emoji', 'unused', pic],
+    ],
+  };
+  store.addMessages([withEmoji, rumor('e2', BOB, 'plain', 101, ME)], ME);
+  const [first, second] = store.getConversation(BOB);
+  assert.deepEqual(first?.emoji, [['emoji', 'blob', pic]]);
+  // Nothing to keep, nothing stored: most messages.
+  assert.equal(second && 'emoji' in second, false);
+});

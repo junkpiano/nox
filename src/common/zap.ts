@@ -1,6 +1,7 @@
 import * as QRCode from 'qrcode';
 import type { NostrEvent, NostrProfile, PubkeyHex } from '../../types/nostr';
 import { getWalletConnection } from '../features/wallet/wallet-store.js';
+import { renderEmojiHtml } from './content-html.js';
 import { escapeHtml } from './escape-html.js';
 import { signWithSession } from './signer.js';
 import { requestZapInvoice, type ZapInvoice } from './zap-request.js';
@@ -292,7 +293,7 @@ export function setupZapOverlay(options: ZapOverlayOptions): void {
       context.recipientProfile,
     );
     targetEl.innerHTML = `
-      <div class="text-sm font-semibold text-gray-900">${escapeHtml(context.recipientName)}</div>
+      <div class="text-sm font-semibold text-gray-900">${renderEmojiHtml(context.recipientName, context.recipientProfile?.emojiTags ?? [])}</div>
       ${
         zapIdentifier
           ? `<div class="text-xs text-gray-500 mt-1">${escapeHtml(zapIdentifier)}</div>`

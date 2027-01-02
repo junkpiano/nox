@@ -31,6 +31,8 @@ import { kvGet } from '../../src/common/kv';
 import type { StoredMessage } from '../../src/features/messages/messages-store';
 import type { PubkeyHex } from '../../types/nostr';
 import type { RootStackParamList } from '../App';
+import EmojiText from '../components/EmojiText';
+import { customEmojiOf } from '../lib/avatar';
 import { column } from '../lib/column';
 import { readConversation, send } from '../lib/messages';
 import { useKeyboardHeight } from '../lib/use-keyboard-height';
@@ -135,9 +137,11 @@ export default function Chat({ route }: { route: ChatRoute }) {
           return (
             <View style={[styles.bubbleRow, mine && styles.bubbleRowMine]}>
               <View style={[styles.bubble, mine ? styles.mine : styles.theirs]}>
-                <Text style={mine ? styles.mineText : styles.theirsText}>
-                  {item.content}
-                </Text>
+                <EmojiText
+                  text={item.content}
+                  emoji={customEmojiOf(item.emoji ?? [])}
+                  style={mine ? styles.mineText : styles.theirsText}
+                />
                 <Text style={mine ? styles.mineMeta : styles.theirsMeta}>
                   {timeLabel(item.createdAt)}
                 </Text>

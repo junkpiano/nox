@@ -1,8 +1,8 @@
 import type { NostrEvent } from '../../types/nostr';
 import { withClientTag } from './client-tag.js';
+import { renderEmojiHtml } from './content-html.js';
 import { withContentTags } from './content-segments.js';
 import { storeEvent } from './db/index.js';
-import { escapeHtml } from './escape-html.js';
 import { replyTags } from './reply-tags.js';
 import { isReadOnlySession } from './session.js';
 import { canWrite, extensionSigner, signWithSession } from './signer.js';
@@ -25,6 +25,8 @@ interface ReplyContext {
   event: NostrEvent;
   eventAuthor: string;
   eventContent: string;
+  /** NIP-30 tags of the author's profile, for the pictures in their name. */
+  eventAuthorEmoji?: string[][];
 }
 
 let currentReplyContext: ReplyContext | null = null;
@@ -70,8 +72,8 @@ export function setupReplyOverlay(options: ReplyOverlayOptions): void {
         : context.eventContent;
 
     originalPostEl.innerHTML = `
-      <div class="text-xs text-gray-600 mb-1">Replying to <span class="font-semibold">${escapeHtml(context.eventAuthor)}</span></div>
-      <div class="text-sm text-gray-800 whitespace-pre-wrap break-words">${escapeHtml(truncatedContent)}</div>
+      <div class="text-xs text-gray-600 mb-1">Replying to <span class="font-semibold">${renderEmojiHtml(context.eventAuthor, context.eventAuthorEmoji ?? [])}</span></div>
+      <div class="text-sm text-gray-800 whitespace-pre-wrap break-words">${renderEmojiHtml(truncatedContent, context.event.tags)}</div>
     `;
 
     overlay.style.display = '';

@@ -16,7 +16,7 @@ import { signWithSession } from '../../common/signer.js';
  */
 
 import type { NostrEvent, PubkeyHex } from '../../../types/nostr';
-import { SHORTCODE_IN_TEXT } from '../../common/custom-emoji.js';
+import { emojiTagsFor, SHORTCODE_IN_TEXT } from '../../common/custom-emoji.js';
 import {
   NoRelayAnsweredError,
   queryRelaysDetailed,
@@ -91,28 +91,6 @@ export interface UserStatus {
    * own image rule, as it does a post's.
    */
   emoji?: string[][];
-}
-
-/**
- * The `emoji` tags among `tags` whose `:shortcode:` appears in `text`.
- *
- * A status keeps only the pictures its line uses: one the author removed
- * from the text while editing goes with it, rather than being republished
- * unseen.
- */
-export function emojiTagsFor(text: string, tags: string[][]): string[][] {
-  const used: Set<string> = new Set(
-    Array.from(text.matchAll(SHORTCODE_IN_TEXT), (match): string =>
-      (match[1] ?? '').toLowerCase(),
-    ),
-  );
-  return tags.filter(
-    (tag: string[]): boolean =>
-      tag[0] === 'emoji' &&
-      typeof tag[1] === 'string' &&
-      typeof tag[2] === 'string' &&
-      used.has(tag[1].toLowerCase()),
-  );
 }
 
 /**

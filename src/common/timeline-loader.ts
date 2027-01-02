@@ -17,8 +17,8 @@ import {
   createBackwardReq,
   getRxNostr,
 } from '../features/relays/rx-nostr-client.js';
-import { getDisplayName } from '../utils/utils.js';
 import { setAvatar } from './avatar-dom.js';
+import { displayNameHtml } from './content-html.js';
 import type { CachedTimelineResult, TimelineType } from './db/index.js';
 import {
   appendEventsToTimeline,
@@ -146,7 +146,7 @@ function updateRenderedProfile(
     const avatarEl: Element | null = el.querySelector('.event-avatar');
     if (nameEl) {
       const npubStr: Npub = nip19.npubEncode(event.pubkey);
-      nameEl.textContent = getDisplayName(npubStr, renderProfile);
+      nameEl.innerHTML = displayNameHtml(npubStr, renderProfile);
       void showVerifiedNip05(el, event.pubkey as PubkeyHex, renderProfile);
     }
     if (avatarEl) {

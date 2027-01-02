@@ -12,9 +12,11 @@ import {
 import { loadableOnThisPage } from '../../common/avatar-dom.js';
 import {
   type ContentHtmlOptions,
+  displayNameHtml,
   renderContentHtml,
   renderEmojiHtml,
 } from '../../common/content-html.js';
+import { emojiTagsFor } from '../../common/custom-emoji.js';
 import { getProfile } from '../../common/db/index.js';
 import { escapeHtml } from '../../common/escape-html.js';
 import { isNip05Identifier, resolveNip05 } from '../../common/nip05.js';
@@ -141,6 +143,18 @@ function buildEditableProfileDraft(
     delete draft.url;
   }
 
+  // The pictures for the `:shortcode:`s still in the name and bio go out with
+  // them; without the tags every reader would see the shortcodes instead.
+  const emoji: string[][] = emojiTagsFor(
+    Object.values(draft)
+      .filter((value: unknown): value is string => typeof value === 'string')
+      .join(' '),
+    currentProfile?.emojiTags ?? [],
+  );
+  if (emoji.length > 0) {
+    draft.emojiTags = emoji;
+  }
+
   return draft;
 }
 
@@ -185,7 +199,7 @@ function fillMentionNames(container: HTMLElement): void {
     if (!/^[0-9a-f]{64}$/i.test(pubkey)) continue;
     void getProfile(pubkey).then((stored: NostrProfile | null): void => {
       if (stored) {
-        anchor.textContent = `@${getDisplayName(nip19.npubEncode(pubkey), stored)}`;
+        anchor.innerHTML = `@${displayNameHtml(nip19.npubEncode(pubkey), stored)}`;
       }
     });
   }

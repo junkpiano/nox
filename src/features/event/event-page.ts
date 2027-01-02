@@ -6,6 +6,7 @@ import type {
   PubkeyHex,
 } from '../../../types/nostr';
 import { setAvatar } from '../../common/avatar-dom.js';
+import { displayNameHtml } from '../../common/content-html.js';
 import { getProfile as getCachedProfile } from '../../common/db/index.js';
 import { withoutDeleted } from '../../common/deleted-events.js';
 import { findDeletedIds } from '../../common/deletion-gate.js';
@@ -260,7 +261,7 @@ export async function loadEventPage(
         '.event-avatar',
       ) as HTMLImageElement | null;
       if (nameEl) {
-        nameEl.textContent = getDisplayName(npubStr, renderProfile);
+        nameEl.innerHTML = displayNameHtml(npubStr, renderProfile);
         if (eventCard) {
           void showVerifiedNip05(
             eventCard,
@@ -374,8 +375,8 @@ async function showReposters(
           pubkey,
           profile,
         );
-        name.textContent = getDisplayName(npub, shown);
-        img.alt = name.textContent;
+        name.innerHTML = displayNameHtml(npub, shown);
+        img.alt = getDisplayName(npub, shown);
         setAvatar(img, pubkey, shown);
       };
       paint(null);

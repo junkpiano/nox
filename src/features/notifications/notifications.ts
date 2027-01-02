@@ -6,6 +6,7 @@ import type {
   PubkeyHex,
 } from '../../../types/nostr';
 import { setAvatar } from '../../common/avatar-dom.js';
+import { displayNameHtml, renderEmojiHtml } from '../../common/content-html.js';
 import { isMuted } from '../../common/mute-state.js';
 import {
   type NotificationScope,
@@ -19,7 +20,6 @@ import {
   fetchNotificationEvents,
   notificationTarget,
 } from '../../common/notifications-query.js';
-import { getDisplayName, replaceEmojiShortcodes } from '../../utils/utils.js';
 import { fetchProfile, getAuthoritativeProfile } from '../profile/profile.js';
 
 interface LoadNotificationsOptions {
@@ -68,7 +68,6 @@ function renderNotifications(
 
     const authorNpub: Npub = nip19.npubEncode(event.pubkey);
     const profile: NostrProfile | null = displayNames.get(event.pubkey) ?? null;
-    const displayName: string = getDisplayName(authorNpub, profile);
 
     let label: string = '';
     let content: string = '';
@@ -85,7 +84,8 @@ function renderNotifications(
       label = 'mentioned you';
       content = event.content || '';
     }
-    content = replaceEmojiShortcodes(content);
+    // Escaped, with the custom emoji of the event drawn as pictures.
+    const contentHtml: string = renderEmojiHtml(content, event.tags);
 
     const eventId: string | null = notificationTarget(event);
     if (eventId) {
@@ -112,7 +112,7 @@ function renderNotifications(
 
     const nameEl: HTMLSpanElement = document.createElement('span');
     nameEl.className = 'truncate font-semibold';
-    nameEl.textContent = displayName;
+    nameEl.innerHTML = displayNameHtml(authorNpub, profile);
 
     const labelEl: HTMLSpanElement = document.createElement('span');
     labelEl.className = 'flex-none text-xs opacity-60';
@@ -122,7 +122,7 @@ function renderNotifications(
 
     const contentEl: HTMLDivElement = document.createElement('div');
     contentEl.className = 'mt-1 break-words opacity-80';
-    contentEl.textContent = content;
+    contentEl.innerHTML = contentHtml;
 
     body.append(line, contentEl);
     row.append(avatar, body);

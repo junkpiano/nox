@@ -12,8 +12,8 @@
  */
 
 import { nip19 } from 'nostr-tools';
-import type { PubkeyHex } from '../../types/nostr';
-import { replaceEmojiShortcodes } from '../utils/utils.js';
+import type { NostrProfile, Npub, PubkeyHex } from '../../types/nostr';
+import { getDisplayName, replaceEmojiShortcodes } from '../utils/utils.js';
 import {
   type ContentSegment,
   parseContentSegments,
@@ -167,6 +167,21 @@ export function renderEmojiHtml(text: string, tags: string[][]): string {
         : replaceEmojiShortcodes(escapeHtml(segment.text)),
     )
     .join('');
+}
+
+/**
+ * Someone's name as HTML: escaped, with the pictures their profile gives the
+ * `:shortcode:`s in it. Where a picture cannot go - a title, an alt, an aria
+ * label - use `getDisplayName`, which is the same name as text.
+ */
+export function displayNameHtml(
+  npub: Npub,
+  profile: NostrProfile | null,
+): string {
+  return renderEmojiHtml(
+    getDisplayName(npub, profile),
+    profile?.emojiTags ?? [],
+  );
 }
 
 /**

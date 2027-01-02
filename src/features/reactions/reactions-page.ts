@@ -1,5 +1,6 @@
 import { nip19 } from 'nostr-tools';
 import type { NostrEvent, PubkeyHex } from '../../../types/nostr';
+import { renderEmojiHtml } from '../../common/content-html.js';
 import { deleteEvents } from '../../common/db/index.js';
 import { requestDeletion } from '../../common/delete-event.js';
 import { isMuted } from '../../common/mute-state.js';
@@ -176,7 +177,8 @@ export async function loadReactionsPage(
 
     const title: HTMLDivElement = document.createElement('div');
     title.className = 'font-semibold text-gray-800';
-    title.textContent = `Reacted ${reactionEvent.content || '❤'}`;
+    // A custom emoji reaction is `:shortcode:` with its picture in a tag.
+    title.innerHTML = `Reacted ${renderEmojiHtml(reactionEvent.content || '❤', reactionEvent.tags)}`;
 
     const meta: HTMLDivElement = document.createElement('div');
     meta.className = 'mt-1 text-xs text-gray-500 min-w-0 truncate';

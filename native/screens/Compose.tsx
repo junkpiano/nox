@@ -42,6 +42,8 @@ import { quoteTags } from '../../src/common/quote';
 import { getSession } from '../../src/common/session';
 import type { NostrEvent } from '../../types/nostr';
 import type { RootStackParamList } from '../App';
+import EmojiText from '../components/EmojiText';
+import { customEmojiOf } from '../lib/avatar';
 import { column } from '../lib/column';
 import {
   NotSignedInError,
@@ -188,9 +190,12 @@ export default function Compose() {
       {quote ? (
         <View style={styles.quoteRow}>
           <Text style={styles.quoteLabel}>Quoting</Text>
-          <Text style={styles.quoteText} numberOfLines={1}>
-            {quote.content.replace(/\s+/g, ' ').trim()}
-          </Text>
+          <EmojiText
+            text={quote.content.replace(/\s+/g, ' ').trim()}
+            emoji={customEmojiOf(quote.tags)}
+            style={styles.quoteText}
+            numberOfLines={1}
+          />
           <Pressable
             hitSlop={8}
             onPress={(): void => setQuote(null)}
